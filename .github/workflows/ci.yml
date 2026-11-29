@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verificacao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: carz_ci
+          POSTGRES_PASSWORD: carz_ci_senha
+          POSTGRES_DB: carz_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U carz_ci -d carz_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://carz_ci:carz_ci_senha@localhost:5432/carz_ci?schema=public
+      NEXTAUTH_SECRET: ci-segredo-com-mais-de-32-caracteres-0123456789
+      NEXTAUTH_URL: http://localhost:3000
+      NEXT_TELEMETRY_DISABLED: "1"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Gerar Prisma Client
+        run: npx prisma generate
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Testes unitários
+        run: npm test
+
+      - name: Aplicar migrações no banco de CI
+        run: npx prisma migrate deploy
+
+      - name: Testes de integração (PostgreSQL real)
+        run: npm run test:integration
+
+      - name: Build de produção
+        run: npm run build
+
+      - name: Auditoria de dependências (produção, nível alto)
+        run: npm audit --omit=dev --audit-level=high

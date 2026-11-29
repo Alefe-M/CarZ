@@ -12,7 +12,9 @@
     "prisma:studio": "prisma studio",
     "prisma:seed": "tsx prisma/seed.ts",
     "test:calc": "tsx src/lib/calculations.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsx src/lib/calculations.test.ts && tsx src/lib/validations/sale.schema.test.ts && tsx src/lib/policies/vehicle-visibility.test.ts && tsx src/lib/policies/membership.test.ts",
+    "test:integration": "tsx tests/integration/tenant-isolation.test.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
