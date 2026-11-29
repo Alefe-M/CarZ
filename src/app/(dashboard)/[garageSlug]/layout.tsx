@@ -28,5 +28,14 @@ export default async function DashboardLayout({
   });
   if (!membership) notFound();
 
-  return <DashboardShell garageSlug={garageSlug}>{children}</DashboardShell>;
+  const usuario = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { name: true, email: true },
+  });
+
+  return (
+    <DashboardShell garageSlug={garageSlug} usuario={usuario ?? { name: "Usuário", email: "" }}>
+      {children}
+    </DashboardShell>
+  );
 }

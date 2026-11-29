@@ -17,7 +17,32 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export function Sidebar({ className }: { className?: string }) {
+/** Rótulos de papel exibidos ao usuário, a partir do valor do banco (GarageRole). */
+const ROTULO_PAPEL: Record<string, string> = {
+  OWNER: "Proprietário",
+  ADMIN: "Administrador",
+  GERENTE: "Gerente",
+  VENDEDOR: "Vendedor",
+  MECANICO: "Mecânico",
+  VIEWER: "Visualizador",
+};
+
+/** Iniciais de até duas palavras do nome (ex.: "Maria Souza" -> "MS"). */
+export function iniciais(nome: string): string {
+  const partes = nome.trim().split(/\s+/).filter(Boolean);
+  if (partes.length === 0) return "?";
+  const primeira = partes[0][0] ?? "";
+  const ultima = partes.length > 1 ? partes[partes.length - 1][0] ?? "" : "";
+  return (primeira + ultima).toUpperCase();
+}
+
+export function Sidebar({
+  className,
+  usuario,
+}: {
+  className?: string;
+  usuario: { name: string; email: string };
+}) {
   const pathname = usePathname();
   const { garage, vehicles } = useGarage();
 
@@ -150,15 +175,15 @@ export function Sidebar({ className }: { className?: string }) {
         <div className="flex items-center justify-between rounded-xl bg-surface/60 p-2.5 border border-border/60">
           <div className="flex items-center space-x-2.5 overflow-hidden">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-success/10 text-success border border-success/20 font-semibold text-sm">
-              AG
+              {iniciais(usuario.name)}
             </div>
             <div className="truncate">
-              <div className="text-sm font-semibold text-text truncate">
-                Álefe Gestor
+              <div className="text-sm font-semibold text-text truncate" title={usuario.email}>
+                {usuario.name}
               </div>
               <div className="text-xs text-text-muted flex items-center space-x-1">
                 <ShieldCheck className="h-3 w-3 text-success" />
-                <span>Proprietário</span>
+                <span>{ROTULO_PAPEL[garage.role] ?? garage.role}</span>
               </div>
             </div>
           </div>

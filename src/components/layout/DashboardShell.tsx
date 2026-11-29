@@ -15,9 +15,11 @@ import { SellVehicleModal } from "@/components/modals/SellVehicleModal";
 export function DashboardShell({
   children,
   garageSlug,
+  usuario,
 }: {
   children: React.ReactNode;
   garageSlug: string;
+  usuario: { name: string; email: string };
 }) {
   const [expenseModalOpen, setExpenseModalOpen] = useState(false);
   const [sellModalOpen, setSellModalOpen] = useState(false);
@@ -37,7 +39,7 @@ export function DashboardShell({
     <GarageProvider initialSlug={garageSlug}>
       <div className="flex min-h-screen bg-canvas text-text">
         {/* Desktop Collapsible Sidebar */}
-        <Sidebar />
+        <Sidebar usuario={usuario} />
 
         {/* Main Content Shell */}
         <div className="flex flex-1 flex-col overflow-x-hidden">
