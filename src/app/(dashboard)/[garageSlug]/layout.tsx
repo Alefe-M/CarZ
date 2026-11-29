@@ -1,71 +1,31 @@
-"use client";
+import React from "react";
+import { notFound, redirect } from "next/navigation";
+import prisma from "@/lib/prisma";
+import { getSessionUserId } from "@/lib/session";
+import { DashboardShell } from "@/components/layout/DashboardShell";
 
-import React, { useState } from "react";
-import { GarageProvider } from "@/context/GarageContext";
-import { Sidebar } from "@/components/layout/Sidebar";
-import { Header } from "@/components/layout/Header";
-import { MobileNav } from "@/components/layout/MobileNav";
-import { AddExpenseModal } from "@/components/modals/AddExpenseModal";
-import { SellVehicleModal } from "@/components/modals/SellVehicleModal";
+export const dynamic = "force-dynamic";
 
-export default function DashboardLayout({
+/**
+ * Layout de servidor da área logada.
+ * - Sem sessão válida: redireciona para /login (antes de qualquer HTML da área logada).
+ * - Slug que o usuário não pertence (inclusive inexistente): 404.
+ */
+export default async function DashboardLayout({
   children,
   params,
 }: {
   children: React.ReactNode;
   params: { garageSlug: string };
 }) {
-  const [expenseModalOpen, setExpenseModalOpen] = useState(false);
-  const [sellModalOpen, setSellModalOpen] = useState(false);
-  const [activeVehicleId, setActiveVehicleId] = useState<string | undefined>(undefined);
+  const userId = await getSessionUserId();
+  if (!userId) redirect("/login");
 
-  const handleOpenExpense = (vehicleId?: string) => {
-    setActiveVehicleId(vehicleId);
-    setExpenseModalOpen(true);
-  };
+  const membership = await prisma.garageMember.findFirst({
+    where: { userId, garage: { slug: params.garageSlug } },
+    select: { id: true },
+  });
+  if (!membership) notFound();
 
-  const handleOpenSale = (vehicleId?: string) => {
-    setActiveVehicleId(vehicleId);
-    setSellModalOpen(true);
-  };
-
-  return (
-    <GarageProvider initialSlug={params.garageSlug}>
-      <div className="flex min-h-screen bg-zinc-950 text-zinc-100">
-        {/* Desktop Collapsible Sidebar */}
-        <Sidebar />
-
-        {/* Main Content Shell */}
-        <div className="flex flex-1 flex-col overflow-x-hidden">
-          <Header
-            onOpenExpenseModal={() => handleOpenExpense()}
-            onOpenSaleModal={() => handleOpenSale()}
-          />
-
-          <main className="flex-1 p-4 md:p-6 lg:p-8 max-w-7xl w-full mx-auto pb-24 md:pb-8">
-            {children}
-          </main>
-
-          {/* Mobile Bottom Navigation */}
-          <MobileNav
-            onOpenExpenseModal={() => handleOpenExpense()}
-            onOpenSaleModal={() => handleOpenSale()}
-          />
-        </div>
-      </div>
-
-      {/* Global Modals */}
-      <AddExpenseModal
-        isOpen={expenseModalOpen}
-        onClose={() => setExpenseModalOpen(false)}
-        defaultVehicleId={activeVehicleId}
-      />
-
-      <SellVehicleModal
-        isOpen={sellModalOpen}
-        onClose={() => setSellModalOpen(false)}
-        defaultVehicleId={activeVehicleId}
-      />
-    </GarageProvider>
-  );
+  return <DashboardShell garageSlug={params.garageSlug}>{children}</DashboardShell>;
 }

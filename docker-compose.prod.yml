@@ -1,0 +1,53 @@
+# CarZ - produção (VPS existente com túnel Cloudflare e PostgreSQL já em execução)
+# Uso: docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+#
+# O banco NÃO é criado aqui: usa o PostgreSQL existente no servidor (container `postgres`),
+# que precisa estar na rede `backend`. A migração (carz-migrate) e a aplicação (carz-web)
+# entram nessa rede para falar com o banco; o carz-web também entra na `general-network`
+# para receber as requisições do túnel Cloudflare.
+
+name: carz
+
+services:
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: migrate
+    image: carz-migrate:latest
+    container_name: carz-migrate
+    restart: "no"
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:?defina POSTGRES_USER}:${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD}@${POSTGRES_HOST:-postgres}:5432/${POSTGRES_DB:?defina POSTGRES_DB}?schema=public
+    networks:
+      - backend
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runner
+    image: carz-web:latest
+    container_name: carz-web
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST:-postgres}:5432/${POSTGRES_DB}?schema=public
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:?defina NEXTAUTH_SECRET}
+      NEXTAUTH_URL: "${NEXTAUTH_URL:?defina a URL publica do tunel}"
+      FIPE_API_BASE_URL: ${FIPE_API_BASE_URL:-https://parallelum.com.br/fipe/api/v1}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    # Sem `ports`: o acesso público vem somente pelo túnel Cloudflare.
+    networks:
+      - general-network
+      - backend
+
+networks:
+  # Túnel Cloudflare (cloudflared-default): entrada pública do web.
+  general-network:
+    external: true
+  # Rede do PostgreSQL existente (container `postgres`). Só web e migrate entram nela.
+  backend:
+    external: true

@@ -30,3 +30,6 @@ pnpm-debug.log*
 .idea/
 Thumbs.db
 
+
+# Ambiente de producao (segredos)
+.env.production

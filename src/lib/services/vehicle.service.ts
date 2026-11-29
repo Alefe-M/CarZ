@@ -1,6 +1,6 @@
 import prisma from "../prisma";
 import { CreateVehicleInput } from "../validations/vehicle.schema";
-import { VehicleStatus } from "@prisma/client";
+import { Prisma, VehicleStatus } from "@prisma/client";
 import {
   calculateDirectCost,
   calculateVehicleCostBreakdown,
@@ -9,21 +9,41 @@ import {
 import Decimal from "decimal.js";
 import { assertVehicleStatusTransition } from "../vehicle-lifecycle";
 
+export const DUPLICATE_VEHICLE_MESSAGE =
+  "Já existe um veículo cadastrado com esta Placa ou Chassi nesta garagem.";
+
+/** Erro de regra de negócio: já existe veículo com a mesma placa ou chassi na garagem (HTTP 409). */
+export class VehicleConflictError extends Error {
+  constructor(message: string = DUPLICATE_VEHICLE_MESSAGE) {
+    super(message);
+    this.name = "VehicleConflictError";
+  }
+}
+
 export class VehicleService {
   /**
-   * 1. Lista veículos da garagem com filtros e contagem por etapa
+   * 1. Lista veículos da garagem com filtros e contagem por etapa.
+   * `allowedStatuses` restringe a consulta no banco aos status visíveis ao papel.
    */
   static async listVehicles(
     garageId: string,
     filters?: {
       status?: VehicleStatus;
       search?: string;
-    }
+    },
+    allowedStatuses?: VehicleStatus[] | null
   ) {
     const where: any = { garageId };
 
     if (filters?.status) {
       where.status = filters.status;
+    }
+
+    if (allowedStatuses) {
+      if (where.status && !allowedStatuses.includes(where.status)) {
+        return [];
+      }
+      where.status = where.status ?? { in: allowedStatuses };
     }
 
     if (filters?.search) {
@@ -141,44 +161,52 @@ export class VehicleService {
     });
 
     if (existing) {
-      throw new Error("Já existe um veículo cadastrado com esta Placa ou Chassi nesta garagem.");
+      throw new VehicleConflictError();
     }
 
-    return prisma.vehicle.create({
-      data: {
-        garageId,
-        plate: input.plate,
-        vin: input.vin,
-        renavam: input.renavam,
-        brand: input.brand,
-        model: input.model,
-        version: input.version,
-        yearManufacture: input.yearManufacture,
-        yearModel: input.yearModel,
-        color: input.color,
-        fuelType: input.fuelType,
-        transmission: input.transmission,
-        mileageIn: input.mileageIn,
-        mileageCurrent: input.mileageIn,
-        status: VehicleStatus.PREPARACAO,
-        acquisitionType: input.acquisitionType,
-        acquisitionDate: new Date(input.acquisitionDate),
-        acquisitionPrice: new Decimal(input.acquisitionPrice),
-        fipeCode: input.fipeCode,
-        fipePriceAtAcquisition: input.fipePriceAtAcquisition
-          ? new Decimal(input.fipePriceAtAcquisition)
-          : null,
-        fipeReferenceMonth: input.fipeReferenceMonth,
-        targetSalePrice: input.targetSalePrice
-          ? new Decimal(input.targetSalePrice)
-          : null,
-        minimumSalePrice: input.minimumSalePrice
-          ? new Decimal(input.minimumSalePrice)
-          : null,
-        supplierId: input.supplierId,
-        notes: input.notes,
-      },
-    });
+    try {
+      return await prisma.vehicle.create({
+        data: {
+          garageId,
+          plate: input.plate,
+          vin: input.vin,
+          renavam: input.renavam,
+          brand: input.brand,
+          model: input.model,
+          version: input.version,
+          yearManufacture: input.yearManufacture,
+          yearModel: input.yearModel,
+          color: input.color,
+          fuelType: input.fuelType,
+          transmission: input.transmission,
+          mileageIn: input.mileageIn,
+          mileageCurrent: input.mileageIn,
+          status: VehicleStatus.PREPARACAO,
+          acquisitionType: input.acquisitionType,
+          acquisitionDate: new Date(input.acquisitionDate),
+          acquisitionPrice: new Decimal(input.acquisitionPrice),
+          fipeCode: input.fipeCode,
+          fipePriceAtAcquisition: input.fipePriceAtAcquisition
+            ? new Decimal(input.fipePriceAtAcquisition)
+            : null,
+          fipeReferenceMonth: input.fipeReferenceMonth,
+          targetSalePrice: input.targetSalePrice
+            ? new Decimal(input.targetSalePrice)
+            : null,
+          minimumSalePrice: input.minimumSalePrice
+            ? new Decimal(input.minimumSalePrice)
+            : null,
+          supplierId: input.supplierId,
+          notes: input.notes,
+        },
+      });
+    } catch (error) {
+      // Corrida entre a verificação prévia e o INSERT: violação de unicidade (garageId+plate / garageId+vin).
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+        throw new VehicleConflictError();
+      }
+      throw error;
+    }
   }
 
   /**
