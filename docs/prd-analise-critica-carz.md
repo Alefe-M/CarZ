@@ -272,9 +272,42 @@ Prioridade: **P0** = pré-requisito para piloto com dados reais; **P1** = necess
 
 ---
 
-## 9. Limitações desta análise
+## 9. Validação ao vivo (2026-11-29)
+
+Execução real contra uma instância local (imagem `carz-web`, Postgres 17 em container, seed de dados). Produção foi sondada apenas sem credenciais.
+
+### 9.1 Achados novos confirmados
+
+| ID | Achado | Evidência | Severidade |
+| :--- | :--- | :--- | :--- |
+| V1 | **Trade-in sem VIN falha sempre.** O VIN fictício `TROCA-<timestamp>` tem mais de 17 caracteres e `vehicles.vin` é `VARCHAR(17)`. Qualquer troca sem VIN informado retorna 400 (`value too long`). | Trade-in com placa nova e sem VIN: 400. | **Bloqueante** |
+| V2 | **Placa duplicada na troca** retorna erro bruto do Prisma (`Unique constraint failed on (garageId, plate)`) com HTTP 400. A transação faz rollback corretamente (o veículo vendido continua `A_VENDA`). | Placa já cadastrada: 400; veículo permaneceu `A_VENDA`. | Alta (UX e mensagem) |
+| V3 | **Venda aceita com pagamento que não fecha.** `cashAmount 100000 + tradeIn 40000 = 140000`, preço final 148000, e a venda foi criada com HTTP 201. | Venda registrada com diferença de R$ 8.000. | Alta (C4.4 confirmado) |
+| V4 | **MECÂNICO vê dados sensíveis.** Lista de veículos expõe `finalSalePrice`, `salesCommissionAmount` e `netProfit` de vendas; o detalhe do veículo vendido expõe nome, CPF e telefone do cliente. POST em vendas retorna 403 (correto). | Respostas reais do endpoint com perfil MECANICO. | **Crítica** (C1 confirmado) |
+| V5 | **DRE da interface diverge do servidor.** A interface soma todo o histórico e não desconta comissões. Para o mesmo conjunto de dados: resultado na interface R$ 19.550,00 (receita − CMV − todas as despesas gerais); lucro líquido das vendas − despesas gerais, sem filtro de período, R$ 18.250,00. A diferença de R$ 1.300,00 inclui a comissão de R$ 1.000,00 registrada na venda. | Agregados no banco vs. lógica de `relatorios/page.tsx`. | Alta (C3 confirmado) |
+| V6 | **Rotas inexistentes retornam 200.** Qualquer caminho de primeiro nível cai no segmento dinâmico `[garageSlug]`, que renderiza a casca da área logada. Em produção, `/rota-que-nao-existe` responde 200. | Produção, sem credenciais. | Média |
+| V7 | **Telas da área logada renderizam antes da autenticação.** `/alpha-motors` responde 200 sem sessão, com o texto "Carregando…". Os dados só não aparecem porque a API retorna 401. | Produção, sem credenciais. | Média (E1.7 confirmado) |
+| V8 | **Cabeçalhos de segurança ausentes** em produção: sem `Strict-Transport-Security`, `Content-Security-Policy`, `X-Frame-Options` e `X-Content-Type-Options`. O cabeçalho `x-powered-by: Next.js` expõe a tecnologia. | `curl -D -` em produção. | Média |
+| V9 | **Proxy FIPE público.** `/api/v1/fipe/marcas` responde 200 sem autenticação, com latência média de ~1 s na chamada de modelos. | Produção, sem credenciais. | Média (E1.8 confirmado) |
+
+### 9.2 O que não foi testado
+
+- Limite de tentativas no login: não foi testado para não gerar tentativas repetidas em produção. Continua sendo achado de análise de código (C7).
+- Concorrência de venda dupla: não executada. A proteção por `vehicleId @unique` é estrutural e deve ser validada com teste de concorrência.
+- Fluxos de despesa, edição e estorno: não existem, então não há o que testar.
+- Autenticação em produção: não foi feita, por restrição de uso de credenciais em ambiente de produção. Os testes autenticados foram feitos localmente.
+
+### 9.3 Impacto nas prioridades
+
+- **V1 é bloqueante** para o piloto: nenhuma venda com troca sem VIN funciona. Deve entrar como correção imediata (P0), antes do próprio épico E2.6.
+- V3 reforça o E2.4 como P0.
+- V4 reforça o E1.1 como P0 e sobe a severidade de C1 para crítica confirmada.
+
+---
+
+## 10. Limitações desta análise
 
 - Não foi feita execução ponta a ponta da interface nem teste de carga.
 - Não foi verificado o advisory do `next` contra a versão instalada; o alerta vem do `npm audit`.
-- Não foi analisado o banco em execução; as conclusões são do schema e do código.
+- O banco analisado é uma instância local com dados de seed, não o banco de produção.
 - Requisitos de LGPD apontados são de engenharia; a validação jurídica é necessária.
