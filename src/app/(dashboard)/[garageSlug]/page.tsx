@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Tabs } from "@/components/ui/tabs";
 import { PipelineKanban } from "@/components/vehicles/PipelineKanban";
+import { KpiCard } from "@/components/ui/kpi-card";
 import { VehicleTable } from "@/components/vehicles/VehicleTable";
 import { AddExpenseModal } from "@/components/modals/AddExpenseModal";
 import { SellVehicleModal } from "@/components/modals/SellVehicleModal";
@@ -49,6 +50,17 @@ export default function DashboardPage() {
   const totalGrossProfit = sales.reduce((acc, s) => acc + s.grossProfit, 0);
   const totalRevenue = sales.reduce((acc, s) => acc + s.finalSalePrice, 0);
   const avgMargin = totalRevenue > 0 ? (totalGrossProfit / totalRevenue) * 100 : 0;
+
+  // Giro médio: dias entre a compra e a venda, somente com dados reais.
+  const diasDeGiro = sales.flatMap((venda) => {
+    const veiculo = vehicles.find((v) => v.id === venda.vehicleId);
+    if (!veiculo) return [];
+    const dias = (new Date(venda.saleDate).getTime() - new Date(veiculo.acquisitionDate).getTime()) / 86_400_000;
+    return dias >= 0 ? [dias] : [];
+  });
+  const giroMedio = diasDeGiro.length
+    ? Math.round(diasDeGiro.reduce((soma, d) => soma + d, 0) / diasDeGiro.length)
+    : null;
 
   // Parts vs Labor Split for all vehicles
   const allParts = vehicles.reduce((acc, v) => acc + v.totalPartsCost, 0);
@@ -117,99 +129,35 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* 1. Top 4 KPI Summary Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Card 1: Estoque Ativo */}
-        <Card className="border-border/90 bg-surface/60">
-          <CardHeader className="pb-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-text-muted">Estoque Ativo</span>
-              <div className="p-1.5 rounded-lg bg-brand/10 text-brand border border-brand/20">
-                <Car className="h-4 w-4" />
-              </div>
-            </div>
-            <CardTitle className="text-2xl font-bold text-text">
-              {activeVehicles.length}{" "}
-              <span className="text-xs font-normal text-text-muted">veículos</span>
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-xs text-text-muted">
-              Valor investido:{" "}
-              <span className="font-semibold text-text">
-                {formatCurrency(totalActiveCapital)}
-              </span>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Card 2: Em Preparação (com desdobramento Peças x Mão de Obra) */}
-        <Card className="border-warning/30 bg-warning/10">
-          <CardHeader className="pb-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-warning">Em Preparação</span>
-              <div className="p-1.5 rounded-lg bg-warning/20 text-warning border border-warning/30">
-                <Wrench className="h-4 w-4" />
-              </div>
-            </div>
-            <CardTitle className="text-2xl font-bold text-warning">
-              {prepVehicles.length}{" "}
-              <span className="text-xs font-normal text-text-muted">veículos</span>
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-center gap-1.5 text-[11px]">
-              <span className="text-info font-medium">
-                Peças: {formatCurrency(totalPrepParts)}
-              </span>
-              <span className="text-text-muted">•</span>
-              <span className="text-info font-medium">
-                Serviços: {formatCurrency(totalPrepLabor)}
-              </span>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Card 3: Lucro Bruto do Mês */}
-        <Card className="border-success/30 bg-success/10">
-          <CardHeader className="pb-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-success">Lucro Bruto do Mês</span>
-              <div className="p-1.5 rounded-lg bg-success/20 text-success border border-success/30">
-                <TrendingUp className="h-4 w-4" />
-              </div>
-            </div>
-            <CardTitle className="text-2xl font-bold text-success">
-              {formatCurrency(totalGrossProfit)}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-center text-xs text-success/90 font-medium">
-              <ArrowUpRight className="h-3.5 w-3.5 mr-1" />
-              <span>Margem média de {formatPercent(avgMargin)}</span>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Card 4: Giro Médio de Estoque */}
-        <Card className="border-border/90 bg-surface/60">
-          <CardHeader className="pb-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-text-muted">Giro Médio de Estoque</span>
-              <div className="p-1.5 rounded-lg bg-info/10 text-info border border-info/20">
-                <Clock className="h-4 w-4" />
-              </div>
-            </div>
-            <CardTitle className="text-2xl font-bold text-text">
-              28 <span className="text-xs font-normal text-text-muted">dias</span>
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-xs text-text-muted">
-              Meta da loja: <span className="font-semibold text-text-muted">≤ 35 dias</span>
-            </div>
-          </CardContent>
-        </Card>
+      {/* 1. Indicadores principais */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <KpiCard
+          label="Estoque ativo"
+          value={`${activeVehicles.length} ${activeVehicles.length === 1 ? "veículo" : "veículos"}`}
+          hint={`Valor investido: ${formatCurrency(totalActiveCapital)}`}
+          icon={<Car className="h-4 w-4" />}
+          tone="brand"
+        />
+        <KpiCard
+          label="Em preparação"
+          value={`${prepVehicles.length} ${prepVehicles.length === 1 ? "veículo" : "veículos"}`}
+          hint={`Peças ${formatCurrency(totalPrepParts)} · Serviços ${formatCurrency(totalPrepLabor)}`}
+          icon={<Wrench className="h-4 w-4" />}
+          tone="info"
+        />
+        <KpiCard
+          label="Lucro bruto do mês"
+          value={formatCurrency(totalGrossProfit)}
+          hint={`Margem média de ${formatPercent(avgMargin)}`}
+          icon={<TrendingUp className="h-4 w-4" />}
+          tone="success"
+        />
+        <KpiCard
+          label="Giro médio de estoque"
+          value={giroMedio === null ? "—" : `${giroMedio} dias`}
+          hint={giroMedio === null ? "Sem vendas no histórico" : "Entre a compra e a venda"}
+          icon={<Clock className="h-4 w-4" />}
+        />
       </div>
 
       {/* 2. Central Section: 3-Stage Vehicle Pipeline (Kanban vs Table) */}
