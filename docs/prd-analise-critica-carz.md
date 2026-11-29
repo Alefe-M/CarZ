@@ -297,7 +297,30 @@ Execução real contra uma instância local (imagem `carz-web`, Postgres 17 em c
 - Fluxos de despesa, edição e estorno: não existem, então não há o que testar.
 - Autenticação em produção: não foi feita, por restrição de uso de credenciais em ambiente de produção. Os testes autenticados foram feitos localmente.
 
-### 9.3 Impacto nas prioridades
+### 9.3 Status das correções (branch `claude/project-analysis-improvements-dfa508`)
+
+| Achado | Status | Onde | Validação local |
+| :--- | :--- | :--- | :--- |
+| V1 trade-in sem VIN | Corrigido | `1e76585` (migração + service) | Troca sem VIN e RENAVAM: 201, campos nulos |
+| V2 erro bruto do Prisma | Corrigido | `6773e17` (vendas), RBAC (veículos) | Placa duplicada na troca: 409 com mensagem de negócio |
+| V3 pagamento não fecha | Corrigido | `6773e17` (schema com superRefine) | Soma 140.000 ≠ 148.000: 400 com detalhe |
+| V4 MECÂNICO vê dados sensíveis | Corrigido | `e04d5e9` (`src/lib/policies/vehicle-visibility.ts`) | MECÂNICO: 1 veículo (PREPARACAO), sem `sale`; detalhe de venda: 404 |
+| V5 DRE divergente | Corrigido | `e7afc72` (relatórios usam `dashboard/metrics`) | Não coberto por teste de UI |
+| V6 rota inexistente retorna 200 | Corrigido | `a9c8240` (layout de servidor com 404) | Slug inexistente com sessão: 404 |
+| V7 área logada sem sessão | Corrigido | `a9c8240` (redirect para /login no layout) | Sem sessão: 307 para /login |
+| V8 cabeçalhos ausentes | Parcial | `2c076ea` cabeçalhos em `next.config.mjs` | Cinco cabeçalhos presentes, `x-powered-by` removido. CSP pendente |
+| V9 proxy FIPE aberto | Corrigido | `require-session.ts` nas rotas FIPE | Sem sessão: 401; com sessão: 200 |
+
+Pendências que os agentes registraram:
+- **CSP** ainda não aplicada. Próximo passo: nonce via middleware ou `Content-Security-Policy-Report-Only` para medir violações antes.
+- **Fuso horário** no filtro de período do `DashboardService` e na montagem de `month` na rota. Pode deslocar vendas perto da virada do mês se o servidor estiver em UTC.
+- **Critério de competência ou caixa** para despesas gerais ainda é decisão de negócio.
+- **`financedAmount`** não é enviado pelo frontend, então financiamento não é registrado como valor financiado.
+- **Frontend** envia placa com exatamente 7 caracteres; placa com hífen é rejeitada.
+- **Teste da policy de veículos** não entrou no `npm run test:calc`; roda com `npx tsx src/lib/policies/vehicle-visibility.test.ts`.
+- **Produção** ainda não recebeu essas mudanças e não foi verificada depois do deploy.
+
+### 9.4 Impacto nas prioridades
 
 - **V1 é bloqueante** para o piloto: nenhuma venda com troca sem VIN funciona. Deve entrar como correção imediata (P0), antes do próprio épico E2.6.
 - V3 reforça o E2.4 como P0.
