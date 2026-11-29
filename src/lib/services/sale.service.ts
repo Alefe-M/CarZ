@@ -95,8 +95,9 @@ export class SaleService {
           data: {
             garageId,
             plate: tradeIn.plate,
-            vin: tradeIn.vin || `TROCA-${Date.now()}`,
-            renavam: tradeIn.renavam || "00000000000",
+            // Sem chassi/RENAVAM informados, os campos ficam nulos (nunca valores fictícios).
+            vin: tradeIn.vin || null,
+            renavam: tradeIn.renavam || null,
             brand: tradeIn.brand,
             model: tradeIn.model,
             yearManufacture: tradeIn.yearManufacture || tradeIn.yearModel,

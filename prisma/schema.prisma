@@ -237,8 +237,8 @@ model Vehicle {
   garageId                String
   garage                  Garage                  @relation(fields: [garageId], references: [id], onDelete: Cascade)
   plate                   String                  @db.VarChar(7)
-  vin                     String                  @db.VarChar(17)
-  renavam                 String                  @db.VarChar(11)
+  vin                     String?                 @db.VarChar(17) // Opcional: veículos de troca podem entrar sem chassi informado
+  renavam                 String?                 @db.VarChar(11)
   brand                   String
   model                   String
   version                 String?

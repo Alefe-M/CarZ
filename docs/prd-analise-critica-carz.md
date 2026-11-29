@@ -280,7 +280,7 @@ Execução real contra uma instância local (imagem `carz-web`, Postgres 17 em c
 
 | ID | Achado | Evidência | Severidade |
 | :--- | :--- | :--- | :--- |
-| V1 | **Trade-in sem VIN falha sempre.** O VIN fictício `TROCA-<timestamp>` tem mais de 17 caracteres e `vehicles.vin` é `VARCHAR(17)`. Qualquer troca sem VIN informado retorna 400 (`value too long`). | Trade-in com placa nova e sem VIN: 400. | **Bloqueante** |
+| V1 | **Trade-in sem VIN falha sempre.** O VIN fictício `TROCA-<timestamp>` tem mais de 17 caracteres e `vehicles.vin` é `VARCHAR(17)`. Qualquer troca sem VIN informado retorna 400 (`value too long`). **Corrigido:** `vin` e `renavam` passam a ser opcionais (migração `20261129120000_vehicle_vin_renavam_opcionais`) e não há mais valores fictícios. | Trade-in com placa nova e sem VIN: 400 antes; 201 depois, com `vin` e `renavam` nulos. | **Bloqueante (corrigido)** |
 | V2 | **Placa duplicada na troca** retorna erro bruto do Prisma (`Unique constraint failed on (garageId, plate)`) com HTTP 400. A transação faz rollback corretamente (o veículo vendido continua `A_VENDA`). | Placa já cadastrada: 400; veículo permaneceu `A_VENDA`. | Alta (UX e mensagem) |
 | V3 | **Venda aceita com pagamento que não fecha.** `cashAmount 100000 + tradeIn 40000 = 140000`, preço final 148000, e a venda foi criada com HTTP 201. | Venda registrada com diferença de R$ 8.000. | Alta (C4.4 confirmado) |
 | V4 | **MECÂNICO vê dados sensíveis.** Lista de veículos expõe `finalSalePrice`, `salesCommissionAmount` e `netProfit` de vendas; o detalhe do veículo vendido expõe nome, CPF e telefone do cliente. POST em vendas retorna 403 (correto). | Respostas reais do endpoint com perfil MECANICO. | **Crítica** (C1 confirmado) |
