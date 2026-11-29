@@ -10,14 +10,14 @@ export const dynamic = "force-dynamic";
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { marcaId: string; modeloId: string; anoId: string } }
+  { params }: { params: Promise<{ marcaId: string; modeloId: string; anoId: string }> }
 ) {
   try {
     await requireSession(request);
     const valuation = await FipeService.getValuation(
-      params.marcaId,
-      params.modeloId,
-      params.anoId
+      (await params).marcaId,
+      (await params).modeloId,
+      (await params).anoId
     );
     return NextResponse.json(valuation);
   } catch (error: any) {

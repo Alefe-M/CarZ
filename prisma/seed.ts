@@ -2,6 +2,12 @@ import { PrismaClient, GarageRole, VehicleStatus, VehicleAcquisitionType, Expens
 import bcrypt from "bcryptjs";
 import Decimal from "decimal.js";
 
+// Trava: o seed APAGA todas as tabelas antes de popular. Nunca rodar em produção.
+if (process.env.NODE_ENV === "production" && process.env.ALLOW_DESTRUCTIVE_SEED !== "yes") {
+  console.error("Seed bloqueado em produção. Este script apaga todos os dados.");
+  process.exit(1);
+}
+
 const prisma = new PrismaClient();
 
 async function main() {

@@ -2,6 +2,7 @@ import { GarageRole } from "@prisma/client";
 import { NextRequest } from "next/server";
 import { verifyGarageAccess } from "./tenant";
 import jwt from "jsonwebtoken";
+import { getAuthSecret } from "./env";
 
 /**
  * Resolves the identity supplied by the authentication layer.
@@ -12,8 +13,8 @@ import jwt from "jsonwebtoken";
  */
 export async function getRequestUserId(request: NextRequest): Promise<string> {
   const token = request.cookies.get("carz_session")?.value;
-  const secret = process.env.NEXTAUTH_SECRET;
-  if (!token || !secret) throw new Error("Não autenticado.");
+  if (!token) throw new Error("Não autenticado.");
+  const secret = getAuthSecret();
 
   try {
     const payload = jwt.verify(token, secret) as jwt.JwtPayload;

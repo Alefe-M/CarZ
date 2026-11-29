@@ -6,16 +6,16 @@ import { GarageRole } from "@prisma/client";
 
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { garageId: string; id: string } }
+  { params }: { params: Promise<{ garageId: string; id: string }> }
 ) {
   try {
-    await authorizeGarageRequest(request, params.garageId, GarageRole.GERENTE);
+    await authorizeGarageRequest(request, (await params).garageId, GarageRole.GERENTE);
     const body = await request.json();
     const validatedData = UpdateVehicleStatusSchema.parse(body);
 
     const vehicle = await VehicleService.updateVehicleStatus(
-      params.garageId,
-      params.id,
+      (await params).garageId,
+      (await params).id,
       validatedData.status,
       validatedData.notes
     );

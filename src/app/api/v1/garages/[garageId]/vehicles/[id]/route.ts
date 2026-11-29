@@ -9,13 +9,13 @@ import {
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { garageId: string; id: string } }
+  { params }: { params: Promise<{ garageId: string; id: string }> }
 ) {
   try {
-    const { role } = await authorizeGarageRequest(request, params.garageId, GarageRole.MECANICO);
+    const { role } = await authorizeGarageRequest(request, (await params).garageId, GarageRole.MECANICO);
     const vehicle = await VehicleService.getVehicleById(
-      params.garageId,
-      params.id
+      (await params).garageId,
+      (await params).id
     );
 
     // Veículo fora da visão do papel é tratado como não encontrado.

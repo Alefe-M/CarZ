@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import { getAuthSecret } from "@/lib/env";
 
 export async function POST(request: NextRequest) {
   try {
@@ -13,8 +14,7 @@ export async function POST(request: NextRequest) {
     if (!user || !user.isActive || !(await bcrypt.compare(password, user.passwordHash))) {
       return NextResponse.json({ error: "E-mail ou senha inválidos." }, { status: 401 });
     }
-    const secret = process.env.NEXTAUTH_SECRET;
-    if (!secret) throw new Error("NEXTAUTH_SECRET não configurado.");
+    const secret = getAuthSecret();
     const token = jwt.sign({}, secret, { subject: user.id, expiresIn: "8h" });
     const response = NextResponse.json({ id: user.id, name: user.name, email: user.email });
     response.cookies.set("carz_session", token, {

@@ -6,17 +6,17 @@ import { GarageRole } from "@prisma/client";
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { garageId: string } }
+  { params }: { params: Promise<{ garageId: string }> }
 ) {
   try {
-    await authorizeGarageRequest(request, params.garageId, GarageRole.MECANICO);
+    await authorizeGarageRequest(request, (await params).garageId, GarageRole.MECANICO);
     const body = await request.json();
     const validatedData = CreateVehicleExpenseSchema.parse(body);
 
     const userId = await getRequestUserId(request);
 
     const expense = await ExpenseService.createVehicleExpense(
-      params.garageId,
+      (await params).garageId,
       userId,
       validatedData
     );

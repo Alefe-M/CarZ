@@ -12,16 +12,16 @@ import {
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { garageId: string } }
+  { params }: { params: Promise<{ garageId: string }> }
 ) {
   try {
-    const { role } = await authorizeGarageRequest(request, params.garageId, GarageRole.MECANICO);
+    const { role } = await authorizeGarageRequest(request, (await params).garageId, GarageRole.MECANICO);
     const { searchParams } = new URL(request.url);
     const status = searchParams.get("status") as VehicleStatus | null;
     const search = searchParams.get("search") || undefined;
 
     const vehicles = await VehicleService.listVehicles(
-      params.garageId,
+      (await params).garageId,
       {
         status: status || undefined,
         search,
@@ -44,15 +44,15 @@ export async function GET(
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { garageId: string } }
+  { params }: { params: Promise<{ garageId: string }> }
 ) {
   try {
-    await authorizeGarageRequest(request, params.garageId, GarageRole.GERENTE);
+    await authorizeGarageRequest(request, (await params).garageId, GarageRole.GERENTE);
     const body = await request.json();
     const validatedData = CreateVehicleSchema.parse(body);
 
     const vehicle = await VehicleService.createVehicle(
-      params.garageId,
+      (await params).garageId,
       validatedData
     );
 

@@ -16,16 +16,17 @@ export default async function DashboardLayout({
   params,
 }: {
   children: React.ReactNode;
-  params: { garageSlug: string };
+  params: Promise<{ garageSlug: string }>;
 }) {
+  const { garageSlug } = await params;
   const userId = await getSessionUserId();
   if (!userId) redirect("/login");
 
   const membership = await prisma.garageMember.findFirst({
-    where: { userId, garage: { slug: params.garageSlug } },
+    where: { userId, garage: { slug: garageSlug } },
     select: { id: true },
   });
   if (!membership) notFound();
 
-  return <DashboardShell garageSlug={params.garageSlug}>{children}</DashboardShell>;
+  return <DashboardShell garageSlug={garageSlug}>{children}</DashboardShell>;
 }

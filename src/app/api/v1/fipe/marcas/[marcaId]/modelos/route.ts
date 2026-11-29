@@ -10,11 +10,11 @@ export const dynamic = "force-dynamic";
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { marcaId: string } }
+  { params }: { params: Promise<{ marcaId: string }> }
 ) {
   try {
     await requireSession(request);
-    const models = await FipeService.getModels(params.marcaId);
+    const models = await FipeService.getModels((await params).marcaId);
     return NextResponse.json(models);
   } catch (error: any) {
     if (isNotAuthenticatedError(error)) return unauthorizedResponse();

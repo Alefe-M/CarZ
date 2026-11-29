@@ -7,11 +7,11 @@ import { GarageRole } from "@prisma/client";
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { garageId: string } }
+  { params }: { params: Promise<{ garageId: string }> }
 ) {
   try {
-    await authorizeGarageRequest(request, params.garageId, GarageRole.VENDEDOR);
-    const sales = await SaleService.listSales(params.garageId);
+    await authorizeGarageRequest(request, (await params).garageId, GarageRole.VENDEDOR);
+    const sales = await SaleService.listSales((await params).garageId);
     return NextResponse.json(sales);
   } catch (error: any) {
     return NextResponse.json(
@@ -23,11 +23,11 @@ export async function GET(
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { garageId: string } }
+  { params }: { params: Promise<{ garageId: string }> }
 ) {
   let sellerUserId: string;
   try {
-    await authorizeGarageRequest(request, params.garageId, GarageRole.VENDEDOR);
+    await authorizeGarageRequest(request, (await params).garageId, GarageRole.VENDEDOR);
     sellerUserId = await getRequestUserId(request);
   } catch (error: any) {
     return NextResponse.json(
@@ -45,12 +45,12 @@ export async function POST(
 
   try {
     const validatedData = CreateSaleTransactionSchema.parse(body);
-    const sale = await SaleService.createSale(params.garageId, sellerUserId, validatedData);
+    const sale = await SaleService.createSale((await params).garageId, sellerUserId, validatedData);
     return NextResponse.json(sale, { status: 201 });
   } catch (error: unknown) {
     if (error instanceof ZodError) {
       return NextResponse.json(
-        { error: error.issues[0]?.message ?? "Dados da venda inválidos.", details: error.errors },
+        { error: error.issues[0]?.message ?? "Dados da venda inválidos.", details: error.issues },
         { status: 400 }
       );
     }

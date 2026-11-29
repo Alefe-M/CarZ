@@ -6,11 +6,11 @@ import { GarageRole } from "@prisma/client";
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { garageId: string } }
+  { params }: { params: Promise<{ garageId: string }> }
 ) {
   try {
-    await authorizeGarageRequest(request, params.garageId, GarageRole.GERENTE);
-    const expenses = await ExpenseService.listGeneralExpenses(params.garageId);
+    await authorizeGarageRequest(request, (await params).garageId, GarageRole.GERENTE);
+    const expenses = await ExpenseService.listGeneralExpenses((await params).garageId);
     return NextResponse.json(expenses);
   } catch (error: any) {
     return NextResponse.json(
@@ -22,15 +22,15 @@ export async function GET(
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { garageId: string } }
+  { params }: { params: Promise<{ garageId: string }> }
 ) {
   try {
-    await authorizeGarageRequest(request, params.garageId, GarageRole.GERENTE);
+    await authorizeGarageRequest(request, (await params).garageId, GarageRole.GERENTE);
     const body = await request.json();
     const validatedData = CreateGeneralExpenseSchema.parse(body);
 
     const expense = await ExpenseService.createGeneralExpense(
-      params.garageId,
+      (await params).garageId,
       validatedData
     );
 
