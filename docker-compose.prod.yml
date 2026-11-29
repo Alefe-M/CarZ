@@ -2,8 +2,9 @@
 # Uso: docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
 #
 # O banco NÃO é criado aqui: usa o PostgreSQL existente no servidor (container `postgres`),
-# que precisa estar na rede `general-network`. A aplicação (carz-web) e a migração
-# (carz-migrate) entram nessa mesma rede.
+# que precisa estar na rede `backend`. A migração (carz-migrate) e a aplicação (carz-web)
+# entram nessa rede para falar com o banco; o carz-web também entra na `general-network`
+# para receber as requisições do túnel Cloudflare.
 
 name: carz
 
@@ -19,7 +20,7 @@ services:
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:?defina POSTGRES_USER}:${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD}@${POSTGRES_HOST:-postgres}:5432/${POSTGRES_DB:?defina POSTGRES_DB}?schema=public
     networks:
-      - general-network
+      - backend
 
   web:
     build:
@@ -41,8 +42,12 @@ services:
     # Sem `ports`: o acesso público vem somente pelo túnel Cloudflare.
     networks:
       - general-network
+      - backend
 
 networks:
-  # Rede compartilhada: túnel Cloudflare (cloudflared-default) e PostgreSQL existente.
+  # Túnel Cloudflare (cloudflared-default): entrada pública do web.
   general-network:
+    external: true
+  # Rede do PostgreSQL existente (container `postgres`). Só web e migrate entram nela.
+  backend:
     external: true
