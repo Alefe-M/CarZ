@@ -1,5 +1,6 @@
 "use client";
 
+import { Combobox } from "@/components/ui/combobox";
 import React, { useState } from "react";
 import { Modal } from "@/components/ui/modal";
 import { Button } from "@/components/ui/button";
@@ -86,23 +87,17 @@ export function AddExpenseModal({
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Veículo Selector */}
         <div>
-          <label className="text-sm font-medium text-text-muted block mb-1">
-            Veículo Beneficiado
-          </label>
-          <select
-            value={selectedVehicleId}
-            onChange={(e) => setSelectedVehicleId(e.target.value)}
-            className="flex h-9 w-full rounded-lg border border-border/80 bg-canvas/80 px-3 py-1 text-sm text-text focus:outline-none focus:ring-1 focus:ring-brand"
-            required
-          >
-            {vehicles
+          <Combobox
+            label="Veículo"
+            options={vehicles
               .filter((v) => v.status !== "VENDIDO")
-              .map((v) => (
-                <option key={v.id} value={v.id}>
-                  {v.plate} - {v.brand} {v.model} ({v.status})
-                </option>
-              ))}
-          </select>
+              .map((v) => ({ value: v.id, label: `${v.plate} - ${v.brand} ${v.model}`, hint: v.status }))}
+            value={selectedVehicleId}
+            onChange={setSelectedVehicleId}
+            placeholder="Digite a placa ou o modelo"
+            emptyText="Nenhum veículo encontrado"
+            required
+          />
         </div>
 
         {/* Categoria & Descrição */}

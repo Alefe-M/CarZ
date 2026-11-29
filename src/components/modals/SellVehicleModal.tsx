@@ -1,5 +1,6 @@
 "use client";
 
+import { Combobox } from "@/components/ui/combobox";
 import React, { useState } from "react";
 import { Modal } from "@/components/ui/modal";
 import { Button } from "@/components/ui/button";
@@ -111,27 +112,19 @@ export function SellVehicleModal({
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Veículo Selecionado */}
         <div>
-          <label className="text-sm font-medium text-text-muted block mb-1">
-            Veículo Sendo Vendido
-          </label>
-          <select
+          <Combobox
+            label="Veículo à venda"
+            options={forSaleVehicles.map((v) => ({ value: v.id, label: `${v.plate} - ${v.brand} ${v.model}`, hint: formatCurrency(v.totalAccumulatedCost) }))}
             value={selectedVehicleId}
-            onChange={(e) => {
-              setSelectedVehicleId(e.target.value);
-              const found = vehicles.find((v) => v.id === e.target.value);
-              if (found?.targetSalePrice) {
-                setFinalSalePrice(found.targetSalePrice);
-              }
+            onChange={(id) => {
+              setSelectedVehicleId(id);
+              const found = vehicles.find((v) => v.id === id);
+              if (found?.targetSalePrice) setFinalSalePrice(found.targetSalePrice);
             }}
-            className="flex h-9 w-full rounded-lg border border-border/80 bg-canvas/80 px-3 py-1 text-sm text-text focus:outline-none focus:ring-1 focus:ring-brand"
+            placeholder="Digite a placa ou o modelo"
+            emptyText="Nenhum veículo à venda"
             required
-          >
-            {forSaleVehicles.map((v) => (
-              <option key={v.id} value={v.id}>
-                {v.plate} - {v.brand} {v.model} (Custo: {formatCurrency(v.totalAccumulatedCost)})
-              </option>
-            ))}
-          </select>
+          />
         </div>
 
         {/* Cliente e Forma de Pagamento */}

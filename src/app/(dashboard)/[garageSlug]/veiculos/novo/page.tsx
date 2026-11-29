@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useGarage } from "@/context/GarageContext";
+import { Combobox } from "@/components/ui/combobox";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -257,56 +258,26 @@ export default function NewVehiclePage() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {/* Marca */}
               <div>
-                <label className="text-sm font-medium text-text-muted block mb-1">
+                <label className="text-sm font-medium text-text-muted block mb-1" htmlFor="fipe-marca">
                   1. Marca do Veículo
                 </label>
-                <select
-                  value={selectedBrandCode}
-                  onChange={(e) => handleBrandChange(e.target.value)}
-                  className="flex h-9 w-full rounded-lg border border-border bg-canvas/80 px-3 py-1 text-sm text-text focus:outline-none focus:ring-1 focus:ring-brand"
-                >
-                  {brands.map((b) => (
-                    <option key={b.codigo} value={b.codigo}>
-                      {b.nome}
-                    </option>
-                  ))}
-                </select>
+                <Combobox id="fipe-marca" options={brands.map((b) => ({ value: b.codigo, label: b.nome }))} value={selectedBrandCode} onChange={handleBrandChange} placeholder="Digite a marca" emptyText="Nenhuma marca encontrada" />
               </div>
 
               {/* Modelo */}
               <div>
-                <label className="text-sm font-medium text-text-muted block mb-1">
+                <label className="text-sm font-medium text-text-muted block mb-1" htmlFor="fipe-modelo">
                   2. Modelo & Versão
                 </label>
-                <select
-                  value={selectedModelCode}
-                  onChange={(e) => handleModelChange(e.target.value)}
-                  className="flex h-9 w-full rounded-lg border border-border bg-canvas/80 px-3 py-1 text-sm text-text focus:outline-none focus:ring-1 focus:ring-brand"
-                >
-                  {availableModels.map((m) => (
-                    <option key={m.codigo} value={m.codigo}>
-                      {m.nome}
-                    </option>
-                  ))}
-                </select>
+                <Combobox id="fipe-modelo" options={availableModels.map((m) => ({ value: String(m.codigo), label: m.nome }))} value={selectedModelCode} onChange={handleModelChange} placeholder={selectedBrandCode ? "Digite o modelo" : "Escolha a marca primeiro"} emptyText="Nenhum modelo encontrado" disabled={!selectedBrandCode} />
               </div>
 
               {/* Ano */}
               <div>
-                <label className="text-sm font-medium text-text-muted block mb-1">
+                <label className="text-sm font-medium text-text-muted block mb-1" htmlFor="fipe-ano">
                   3. Ano Modelo & Combustível
                 </label>
-                <select
-                  value={selectedYearCode}
-                  onChange={(e) => handleYearChange(e.target.value)}
-                  className="flex h-9 w-full rounded-lg border border-border bg-canvas/80 px-3 py-1 text-sm text-text focus:outline-none focus:ring-1 focus:ring-brand"
-                >
-                  {availableYears.map((y) => (
-                    <option key={y.codigo} value={y.codigo}>
-                      {y.nome}
-                    </option>
-                  ))}
-                </select>
+                <Combobox id="fipe-ano" options={availableYears.map((y) => ({ value: y.codigo, label: y.nome }))} value={selectedYearCode} onChange={handleYearChange} placeholder={selectedModelCode ? "Digite o ano" : "Escolha o modelo primeiro"} emptyText="Nenhum ano encontrado" disabled={!selectedModelCode} />
               </div>
             </div>
 
