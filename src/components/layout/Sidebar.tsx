@@ -90,6 +90,16 @@ export function Sidebar({
     },
   ];
 
+  // Administração da garagem: só para OWNER e ADMIN (a proteção real está nas rotas).
+  if (garage.role === "OWNER" || garage.role === "ADMIN") {
+    navItems.push({
+      label: "Administração",
+      href: `${basePath}/administracao`,
+      icon: Settings,
+      active: pathname.startsWith(`${basePath}/administracao`),
+    });
+  }
+
   return (
     <aside
       className={cn(
