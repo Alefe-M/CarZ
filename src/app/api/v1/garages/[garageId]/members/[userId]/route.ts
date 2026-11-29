@@ -24,6 +24,7 @@ export async function PATCH(
 
     const member = await changeMemberRole({
       garageId,
+      actorUserId: actor.userId,
       actorRole: actor.role,
       targetUserId: userId,
       newRole: parsed.data.role,
@@ -44,6 +45,7 @@ export async function DELETE(
 
     const result = await removeMember({
       garageId,
+      actorUserId: actor.userId,
       actorRole: actor.role,
       targetUserId: userId,
     });

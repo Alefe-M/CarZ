@@ -2,6 +2,7 @@ import crypto from "crypto";
 import { Prisma, type GarageRole } from "@prisma/client";
 import prisma from "@/lib/prisma";
 import { MembershipError } from "./membership.errors";
+import { recordAudit } from "@/lib/audit";
 import {
   canAssignRole,
   canChangeRole,
@@ -61,7 +62,8 @@ export async function createInvite(input: {
 
   // Token é mostrado apenas nesta resposta; listagens nunca o devolvem.
   const token = crypto.randomBytes(32).toString("hex");
-  const invite = await prisma.garageInvite.create({
+  const invite = await prisma.$transaction(async (tx) => {
+  const created = await tx.garageInvite.create({
     data: {
       garageId,
       email,
@@ -72,6 +74,9 @@ export async function createInvite(input: {
       invitedByUserId: actorUserId,
     },
     select: { id: true, email: true, role: true, status: true, expiresAt: true },
+  });
+  await recordAudit(tx, { garageId, userId: actorUserId, action: "INVITE_CREATE", entity: "garage_invite", entityId: created.id, after: { email, role } });
+  return created;
   });
 
   return { invite, token };
@@ -100,11 +105,12 @@ export async function listMembers(garageId: string) {
 
 export async function changeMemberRole(input: {
   garageId: string;
+  actorUserId: string;
   actorRole: GarageRole;
   targetUserId: string;
   newRole: RoleName;
 }) {
-  const { garageId, actorRole, targetUserId, newRole } = input;
+  const { garageId, actorUserId, actorRole, targetUserId, newRole } = input;
 
   return prisma.$transaction(async (tx) => {
     await lockGarage(tx, garageId);
@@ -138,16 +144,18 @@ export async function changeMemberRole(input: {
       data: { role: newRole },
       select: { userId: true, role: true },
     });
+    await recordAudit(tx, { garageId, userId: actorUserId, action: "ROLE_CHANGE", entity: "garage_member", entityId: targetUserId, before: { role: target.role }, after: { role: newRole } });
     return updated;
   });
 }
 
 export async function removeMember(input: {
   garageId: string;
+  actorUserId: string;
   actorRole: GarageRole;
   targetUserId: string;
 }) {
-  const { garageId, actorRole, targetUserId } = input;
+  const { garageId, actorUserId, actorRole, targetUserId } = input;
 
   return prisma.$transaction(async (tx) => {
     await lockGarage(tx, garageId);
@@ -172,6 +180,7 @@ export async function removeMember(input: {
       throw new MembershipError(409, "A garagem precisa ter pelo menos um OWNER.");
     }
 
+    await recordAudit(tx, { garageId, userId: actorUserId, action: "MEMBER_REMOVE", entity: "garage_member", entityId: targetUserId, before: { role: target.role } });
     await tx.garageMember.delete({ where: { id: target.id } });
     return { userId: targetUserId };
   });
@@ -238,6 +247,7 @@ export async function acceptInvite(input: { userId: string; token: string }) {
       });
     }
 
+    await recordAudit(tx, { garageId: invite.garageId, userId, action: "INVITE_ACCEPT", entity: "garage_invite", entityId: invite.id, after: { role } });
     return { garageId: invite.garageId, role, status: "ACEITO" as const };
   });
 }
