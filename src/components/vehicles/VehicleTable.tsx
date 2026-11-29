@@ -22,9 +22,9 @@ export function VehicleTable({
   const { garage } = useGarage();
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-900/50">
-      <table className="w-full text-left text-xs text-zinc-300">
-        <thead className="border-b border-zinc-800 bg-zinc-950/60 uppercase text-[10px] font-semibold text-zinc-400 tracking-wider">
+    <div className="overflow-x-auto rounded-xl border border-border bg-surface/50">
+      <table className="w-full text-left text-xs text-text-muted">
+        <thead className="border-b border-border bg-canvas/60 uppercase text-[10px] font-semibold text-text-muted tracking-wider">
           <tr>
             <th className="px-4 py-3">Placa / Modelo</th>
             <th className="px-4 py-3">Etapa</th>
@@ -36,10 +36,10 @@ export function VehicleTable({
             <th className="px-4 py-3 text-right">Ações</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-zinc-800/60">
+        <tbody className="divide-y divide-border/60">
           {vehicles.length === 0 ? (
             <tr>
-              <td colSpan={8} className="px-4 py-8 text-center text-zinc-500">
+              <td colSpan={8} className="px-4 py-8 text-center text-text-muted">
                 Nenhum veículo encontrado
               </td>
             </tr>
@@ -47,18 +47,18 @@ export function VehicleTable({
             vehicles.map((v) => (
               <tr
                 key={v.id}
-                className="hover:bg-zinc-800/40 transition-colors group"
+                className="hover:bg-surface-raised/40 transition-colors group"
               >
                 <td className="px-4 py-3">
                   <div className="flex items-center space-x-2.5">
-                    <span className="font-mono font-bold text-zinc-100 text-[11px] bg-zinc-950 px-2 py-0.5 rounded border border-zinc-800">
+                    <span className="font-mono font-bold text-text text-[11px] bg-canvas px-2 py-0.5 rounded border border-border">
                       {formatPlate(v.plate)}
                     </span>
                     <div>
-                      <div className="font-semibold text-zinc-200 group-hover:text-blue-400 transition-colors">
+                      <div className="font-semibold text-text group-hover:text-brand transition-colors">
                         {v.brand} {v.model}
                       </div>
-                      <div className="text-[10px] text-zinc-500">
+                      <div className="text-[10px] text-text-muted">
                         {v.version} • {v.yearModel}
                       </div>
                     </div>
@@ -75,19 +75,19 @@ export function VehicleTable({
                     <Badge variant="vendido">🟣 Vendido</Badge>
                   )}
                 </td>
-                <td className="px-4 py-3 font-medium text-zinc-300">
+                <td className="px-4 py-3 font-medium text-text-muted">
                   {formatCurrency(v.acquisitionPrice)}
                 </td>
-                <td className="px-4 py-3 font-medium text-cyan-400">
+                <td className="px-4 py-3 font-medium text-info">
                   {formatCurrency(v.totalPartsCost)}
                 </td>
-                <td className="px-4 py-3 font-medium text-violet-400">
+                <td className="px-4 py-3 font-medium text-info">
                   {formatCurrency(v.totalLaborCost)}
                 </td>
-                <td className="px-4 py-3 font-bold text-amber-400">
+                <td className="px-4 py-3 font-bold text-warning">
                   {formatCurrency(v.totalAccumulatedCost)}
                 </td>
-                <td className="px-4 py-3 font-bold text-emerald-400">
+                <td className="px-4 py-3 font-bold text-success">
                   {v.targetSalePrice ? formatCurrency(v.targetSalePrice) : "-"}
                 </td>
                 <td className="px-4 py-3 text-right">
@@ -97,7 +97,7 @@ export function VehicleTable({
                         size="sm"
                         variant="outline"
                         onClick={() => onOpenExpenseModal(v.id)}
-                        className="h-7 px-2 text-[10px] border-amber-500/30 text-amber-400 hover:bg-amber-500/10"
+                        className="h-7 px-2 text-[10px] border-warning/30 text-warning hover:bg-warning/10"
                       >
                         <Wrench className="h-3 w-3 mr-1" />
                         Gasto

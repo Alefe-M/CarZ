@@ -17,7 +17,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR" className={`dark ${inter.variable}`}>
-      <body className="bg-background text-foreground antialiased min-h-screen selection:bg-blue-600 selection:text-white">
+      <body className="bg-background text-foreground antialiased min-h-screen selection:bg-brand selection:text-white">
         {children}
       </body>
     </html>

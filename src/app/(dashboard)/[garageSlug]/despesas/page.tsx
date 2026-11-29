@@ -43,10 +43,10 @@ export default function GeneralExpensesPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-100">
+          <h1 className="text-2xl font-bold tracking-tight text-text">
             Despesas Gerais da Garagem
           </h1>
-          <p className="text-xs text-zinc-400 mt-0.5">
+          <p className="text-xs text-text-muted mt-0.5">
             Custos fixos operacionais (Aluguel, Anúncios Webmotors, Energia, Softwares) que impactam o DRE.
           </p>
         </div>
@@ -54,7 +54,7 @@ export default function GeneralExpensesPage() {
         <Button
           size="sm"
           onClick={() => setModalOpen(true)}
-          className="bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs gap-1.5"
+          className="bg-brand hover:bg-brand text-white font-semibold text-xs gap-1.5"
         >
           <Plus className="h-3.5 w-3.5" />
           <span>Nova Despesa Fixa</span>
@@ -63,43 +63,43 @@ export default function GeneralExpensesPage() {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <Card className="border-zinc-800 bg-zinc-900/60">
+        <Card className="border-border bg-surface/60">
           <CardHeader className="pb-2">
-            <span className="text-xs font-medium text-zinc-400">Total Mensal Fixado</span>
-            <CardTitle className="text-2xl font-bold text-amber-400">
+            <span className="text-xs font-medium text-text-muted">Total Mensal Fixado</span>
+            <CardTitle className="text-2xl font-bold text-warning">
               {formatCurrency(totalExpenses)}
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <span className="text-xs text-zinc-500">
+            <span className="text-xs text-text-muted">
               {generalExpenses.length} custos cadastrados
             </span>
           </CardContent>
         </Card>
 
-        <Card className="border-zinc-800 bg-zinc-900/60">
+        <Card className="border-border bg-surface/60">
           <CardHeader className="pb-2">
-            <span className="text-xs font-medium text-zinc-400">Maior Custo</span>
-            <CardTitle className="text-lg font-bold text-zinc-200">
+            <span className="text-xs font-medium text-text-muted">Maior Custo</span>
+            <CardTitle className="text-lg font-bold text-text">
               Aluguel do Pátio
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <span className="text-xs text-zinc-400 font-semibold">
+            <span className="text-xs text-text-muted font-semibold">
               R$ 4.500,00 / mês
             </span>
           </CardContent>
         </Card>
 
-        <Card className="border-zinc-800 bg-zinc-900/60">
+        <Card className="border-border bg-surface/60">
           <CardHeader className="pb-2">
-            <span className="text-xs font-medium text-zinc-400">Impacto no Pátio</span>
-            <CardTitle className="text-lg font-bold text-emerald-400">
+            <span className="text-xs font-medium text-text-muted">Impacto no Pátio</span>
+            <CardTitle className="text-lg font-bold text-success">
               Controlado
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <span className="text-xs text-zinc-400">
+            <span className="text-xs text-text-muted">
               Despesas diluídas no DRE mensal
             </span>
           </CardContent>
@@ -107,41 +107,41 @@ export default function GeneralExpensesPage() {
       </div>
 
       {/* Expenses Table */}
-      <Card className="border-zinc-800 bg-zinc-900/60">
+      <Card className="border-border bg-surface/60">
         <CardHeader>
-          <CardTitle className="text-sm font-bold text-zinc-200">
+          <CardTitle className="text-sm font-bold text-text">
             Lançamentos de Gastos Gerais
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="divide-y divide-zinc-800 border border-zinc-800 rounded-xl overflow-hidden bg-zinc-950/40 text-xs">
+          <div className="divide-y divide-border border border-border rounded-xl overflow-hidden bg-canvas/40 text-xs">
             {generalExpenses.map((ge) => (
               <div
                 key={ge.id}
-                className="p-3.5 flex items-center justify-between hover:bg-zinc-900/40 transition-colors"
+                className="p-3.5 flex items-center justify-between hover:bg-surface/40 transition-colors"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-zinc-200">{ge.description}</span>
-                    <span className="rounded bg-zinc-800 px-2 py-0.5 text-[10px] text-zinc-400 font-mono">
+                    <span className="font-semibold text-text">{ge.description}</span>
+                    <span className="rounded bg-surface-raised px-2 py-0.5 text-[10px] text-text-muted font-mono">
                       {ge.category}
                     </span>
                     {ge.isRecurring && (
-                      <span className="rounded bg-blue-500/10 text-blue-400 px-2 py-0.5 text-[10px] border border-blue-500/20">
+                      <span className="rounded bg-brand/10 text-brand px-2 py-0.5 text-[10px] border border-brand/20">
                         Recorrente Mensal
                       </span>
                     )}
                   </div>
-                  <div className="text-[11px] text-zinc-500">
+                  <div className="text-[11px] text-text-muted">
                     Vencimento: {formatDate(ge.dueDate)}
                   </div>
                 </div>
 
                 <div className="text-right">
-                  <span className="text-sm font-bold text-zinc-100 block">
+                  <span className="text-sm font-bold text-text block">
                     {formatCurrency(ge.amount)}
                   </span>
-                  <span className="text-[10px] text-emerald-400 font-medium">
+                  <span className="text-[10px] text-success font-medium">
                     {ge.isPaid ? "Pago" : "A Pagar"}
                   </span>
                 </div>
@@ -160,13 +160,13 @@ export default function GeneralExpensesPage() {
       >
         <form onSubmit={handleAddExpense} className="space-y-3">
           <div>
-            <label className="text-xs font-medium text-zinc-300 block mb-1">
+            <label className="text-xs font-medium text-text-muted block mb-1">
               Categoria
             </label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="flex h-9 w-full rounded-lg border border-zinc-700 bg-zinc-950/80 px-3 py-1 text-xs text-zinc-100 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="flex h-9 w-full rounded-lg border border-border bg-canvas/80 px-3 py-1 text-xs text-text focus:outline-none focus:ring-1 focus:ring-brand"
             >
               <option value="ALUGUEL_CONDOMINIO">Aluguel & Condomínio do Pátio</option>
               <option value="MARKETING_ANUNCIOS">Marketing & Anúncios (Webmotors/iCarros)</option>
@@ -178,7 +178,7 @@ export default function GeneralExpensesPage() {
           </div>
 
           <div>
-            <label className="text-xs font-medium text-zinc-300 block mb-1">
+            <label className="text-xs font-medium text-text-muted block mb-1">
               Descrição
             </label>
             <Input
@@ -192,7 +192,7 @@ export default function GeneralExpensesPage() {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-medium text-zinc-300 block mb-1">
+              <label className="text-xs font-medium text-text-muted block mb-1">
                 Valor (R$)
               </label>
               <Input
@@ -208,7 +208,7 @@ export default function GeneralExpensesPage() {
               />
             </div>
             <div>
-              <label className="text-xs font-medium text-zinc-300 block mb-1">
+              <label className="text-xs font-medium text-text-muted block mb-1">
                 Data de Vencimento
               </label>
               <Input
@@ -220,7 +220,7 @@ export default function GeneralExpensesPage() {
             </div>
           </div>
 
-          <div className="flex justify-end space-x-2 pt-2 border-t border-zinc-800">
+          <div className="flex justify-end space-x-2 pt-2 border-t border-border">
             <Button
               type="button"
               variant="outline"
@@ -232,7 +232,7 @@ export default function GeneralExpensesPage() {
             <Button
               type="submit"
               size="sm"
-              className="bg-blue-600 hover:bg-blue-500 text-white font-semibold"
+              className="bg-brand hover:bg-brand text-white font-semibold"
             >
               Salvar Despesa
             </Button>

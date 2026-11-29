@@ -86,13 +86,13 @@ export function AddExpenseModal({
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Veículo Selector */}
         <div>
-          <label className="text-xs font-medium text-zinc-300 block mb-1">
+          <label className="text-xs font-medium text-text-muted block mb-1">
             Veículo Beneficiado
           </label>
           <select
             value={selectedVehicleId}
             onChange={(e) => setSelectedVehicleId(e.target.value)}
-            className="flex h-9 w-full rounded-lg border border-zinc-700/80 bg-zinc-950/80 px-3 py-1 text-xs text-zinc-100 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className="flex h-9 w-full rounded-lg border border-border/80 bg-canvas/80 px-3 py-1 text-xs text-text focus:outline-none focus:ring-1 focus:ring-brand"
             required
           >
             {vehicles
@@ -108,13 +108,13 @@ export function AddExpenseModal({
         {/* Categoria & Descrição */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="text-xs font-medium text-zinc-300 block mb-1">
+            <label className="text-xs font-medium text-text-muted block mb-1">
               Categoria do Gasto
             </label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value as ExpenseCategory)}
-              className="flex h-9 w-full rounded-lg border border-zinc-700/80 bg-zinc-950/80 px-3 py-1 text-xs text-zinc-100 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="flex h-9 w-full rounded-lg border border-border/80 bg-canvas/80 px-3 py-1 text-xs text-text focus:outline-none focus:ring-1 focus:ring-brand"
             >
               <option value={ExpenseCategory.MANUTENCAO_MECANICA}>
                 Mecânica Geral
@@ -138,7 +138,7 @@ export function AddExpenseModal({
           </div>
 
           <div>
-            <label className="text-xs font-medium text-zinc-300 block mb-1">
+            <label className="text-xs font-medium text-text-muted block mb-1">
               Fornecedor / Oficina
             </label>
             <Input
@@ -151,7 +151,7 @@ export function AddExpenseModal({
         </div>
 
         <div>
-          <label className="text-xs font-medium text-zinc-300 block mb-1">
+          <label className="text-xs font-medium text-text-muted block mb-1">
             Descrição do Serviço / Peça
           </label>
           <Input
@@ -164,15 +164,15 @@ export function AddExpenseModal({
         </div>
 
         {/* Breakdown de Custos */}
-        <div className="rounded-xl border border-zinc-800 bg-zinc-950/50 p-3 space-y-3">
-          <div className="text-xs font-semibold text-zinc-300 flex items-center space-x-1.5">
-            <DollarSign className="h-4 w-4 text-blue-400" />
+        <div className="rounded-xl border border-border bg-canvas/50 p-3 space-y-3">
+          <div className="text-xs font-semibold text-text-muted flex items-center space-x-1.5">
+            <DollarSign className="h-4 w-4 text-brand" />
             <span>Detalhamento dos Valores (R$)</span>
           </div>
 
           <div className="grid grid-cols-3 gap-2">
             <div>
-              <label className="text-[11px] font-medium text-cyan-400 block mb-1">
+              <label className="text-[11px] font-medium text-info block mb-1">
                 Valor Peça(s)
               </label>
               <Input
@@ -184,12 +184,12 @@ export function AddExpenseModal({
                 onChange={(e) =>
                   setPartsCost(e.target.value === "" ? "" : parseFloat(e.target.value))
                 }
-                className="text-xs border-cyan-500/30 focus-visible:border-cyan-500"
+                className="text-xs border-info/30 focus-visible:border-info"
               />
             </div>
 
             <div>
-              <label className="text-[11px] font-medium text-violet-400 block mb-1">
+              <label className="text-[11px] font-medium text-info block mb-1">
                 Mão de Obra
               </label>
               <Input
@@ -201,12 +201,12 @@ export function AddExpenseModal({
                 onChange={(e) =>
                   setLaborCost(e.target.value === "" ? "" : parseFloat(e.target.value))
                 }
-                className="text-xs border-violet-500/30 focus-visible:border-violet-500"
+                className="text-xs border-info/30 focus-visible:border-info"
               />
             </div>
 
             <div>
-              <label className="text-[11px] font-medium text-zinc-400 block mb-1">
+              <label className="text-[11px] font-medium text-text-muted block mb-1">
                 Outros / Taxas
               </label>
               <Input
@@ -224,16 +224,16 @@ export function AddExpenseModal({
           </div>
 
           {/* Real-time Total Highlight */}
-          <div className="flex items-center justify-between pt-2 border-t border-zinc-800/80">
-            <span className="text-xs text-zinc-400">Total Agregado ao Carro:</span>
-            <span className="text-sm font-bold text-emerald-400">
+          <div className="flex items-center justify-between pt-2 border-t border-border/80">
+            <span className="text-xs text-text-muted">Total Agregado ao Carro:</span>
+            <span className="text-sm font-bold text-success">
               {formatCurrency(totalAmount)}
             </span>
           </div>
         </div>
 
         {/* Buttons */}
-        <div className="flex justify-end space-x-2 pt-2 border-t border-zinc-800">
+        <div className="flex justify-end space-x-2 pt-2 border-t border-border">
           <Button
             type="button"
             variant="outline"
@@ -247,7 +247,7 @@ export function AddExpenseModal({
             type="submit"
             size="sm"
             disabled={submitting || totalAmount <= 0 || !description}
-            className="bg-blue-600 hover:bg-blue-500 text-white font-semibold"
+            className="bg-brand hover:bg-brand text-white font-semibold"
           >
             {submitting ? "Gravando..." : "Salvar no Dossiê"}
           </Button>

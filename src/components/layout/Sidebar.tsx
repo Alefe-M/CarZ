@@ -40,9 +40,9 @@ export function Sidebar({ className }: { className?: string }) {
       icon: Car,
       active: pathname.startsWith(`${basePath}/veiculos`),
       stages: [
-        { label: "Prep", count: prepCount, color: "text-amber-400 bg-amber-500/10 border-amber-500/20" },
-        { label: "Venda", count: forSaleCount, color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20" },
-        { label: "Vend", count: soldCount, color: "text-purple-400 bg-purple-500/10 border-purple-500/20" },
+        { label: "Prep", count: prepCount, color: "text-warning bg-warning/10 border-warning/20" },
+        { label: "Venda", count: forSaleCount, color: "text-success bg-success/10 border-success/20" },
+        { label: "Vend", count: soldCount, color: "text-info bg-info/10 border-info/20" },
       ],
     },
     {
@@ -68,22 +68,22 @@ export function Sidebar({ className }: { className?: string }) {
   return (
     <aside
       className={cn(
-        "hidden md:flex flex-col w-64 border-r border-zinc-800/80 bg-zinc-950/90 backdrop-blur-xl h-screen sticky top-0 z-40 select-none",
+        "hidden md:flex flex-col w-64 border-r border-border/80 bg-canvas/90 h-screen sticky top-0 z-40 select-none",
         className
       )}
     >
       {/* Brand Header */}
-      <div className="p-4 pb-2 border-b border-zinc-800/60">
+      <div className="p-4 pb-2 border-b border-border/60">
         <div className="flex items-center justify-between mb-3 px-1">
           <Link href={basePath} className="flex items-center space-x-2 group">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-700 text-white shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand text-white group-hover:opacity-90 transition-opacity">
               <Car className="h-5 w-5" />
             </div>
             <div className="flex items-center">
-              <span className="text-xl font-bold tracking-tight bg-gradient-to-r from-zinc-100 via-zinc-200 to-zinc-400 bg-clip-text text-transparent">
-                Car<span className="text-blue-500">Z</span>
+              <span className="text-xl font-bold tracking-tight text-text">
+                Car<span className="text-brand">Z</span>
               </span>
-              <span className="ml-1.5 rounded-full bg-blue-500/10 px-1.5 py-0.5 text-[9px] font-bold text-blue-400 border border-blue-500/20">
+              <span className="ml-1.5 rounded-full bg-brand/10 px-1.5 py-0.5 text-[9px] font-bold text-brand border border-brand/20">
                 PRO
               </span>
             </div>
@@ -96,7 +96,7 @@ export function Sidebar({ className }: { className?: string }) {
 
       {/* Navigation Links */}
       <div className="flex-1 overflow-y-auto px-3 py-4 space-y-1.5">
-        <div className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+        <div className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-text-muted">
           Menu Principal
         </div>
         {navItems.map((item) => {
@@ -108,8 +108,8 @@ export function Sidebar({ className }: { className?: string }) {
               className={cn(
                 "flex flex-col rounded-xl px-3 py-2 text-xs font-medium transition-all group",
                 item.active
-                  ? "bg-zinc-800/90 text-zinc-100 shadow-sm border border-zinc-700/60"
-                  : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200 border border-transparent"
+                  ? "bg-surface-raised/90 text-text shadow-sm border border-border/60"
+                  : "text-text-muted hover:bg-surface hover:text-text border border-transparent"
               )}
             >
               <div className="flex items-center justify-between">
@@ -117,7 +117,7 @@ export function Sidebar({ className }: { className?: string }) {
                   <Icon
                     className={cn(
                       "h-4 w-4 transition-colors",
-                      item.active ? "text-blue-400" : "text-zinc-400 group-hover:text-zinc-200"
+                      item.active ? "text-brand" : "text-text-muted group-hover:text-text"
                     )}
                   />
                   <span>{item.label}</span>
@@ -126,7 +126,7 @@ export function Sidebar({ className }: { className?: string }) {
 
               {/* Stage Sub-indicators if present */}
               {item.stages && (
-                <div className="flex items-center space-x-1 mt-2 pt-1 border-t border-zinc-800/40">
+                <div className="flex items-center space-x-1 mt-2 pt-1 border-t border-border/40">
                   {item.stages.map((stg) => (
                     <span
                       key={stg.label}
@@ -146,23 +146,23 @@ export function Sidebar({ className }: { className?: string }) {
       </div>
 
       {/* Bottom User Card */}
-      <div className="p-3 border-t border-zinc-800/80 bg-zinc-950/60">
-        <div className="flex items-center justify-between rounded-xl bg-zinc-900/60 p-2.5 border border-zinc-800/60">
+      <div className="p-3 border-t border-border/80 bg-canvas/60">
+        <div className="flex items-center justify-between rounded-xl bg-surface/60 p-2.5 border border-border/60">
           <div className="flex items-center space-x-2.5 overflow-hidden">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-semibold text-xs">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-success/10 text-success border border-success/20 font-semibold text-xs">
               AG
             </div>
             <div className="truncate">
-              <div className="text-xs font-semibold text-zinc-200 truncate">
+              <div className="text-xs font-semibold text-text truncate">
                 Álefe Gestor
               </div>
-              <div className="text-[10px] text-zinc-400 flex items-center space-x-1">
-                <ShieldCheck className="h-3 w-3 text-emerald-400" />
+              <div className="text-[10px] text-text-muted flex items-center space-x-1">
+                <ShieldCheck className="h-3 w-3 text-success" />
                 <span>Proprietário</span>
               </div>
             </div>
           </div>
-          <button className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200 transition-colors">
+          <button className="rounded-lg p-1.5 text-text-muted hover:bg-surface-raised hover:text-text transition-colors">
             <Settings className="h-4 w-4" />
           </button>
         </div>

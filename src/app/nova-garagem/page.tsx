@@ -6,8 +6,8 @@ import { useRouter } from "next/navigation";
 import { slugify } from "@/lib/garage-slugs";
 
 const campo =
-  "mt-1 w-full rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-blue-500 focus:outline-none";
-const rotulo = "block text-xs font-medium uppercase tracking-wide text-zinc-400";
+  "mt-1 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-muted focus:border-brand focus:outline-none";
+const rotulo = "block text-xs font-medium uppercase tracking-wide text-text-muted";
 
 export default function NovaGaragemPage() {
   const router = useRouter();
@@ -70,10 +70,10 @@ export default function NovaGaragemPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-zinc-950 p-6 text-zinc-100">
-      <div className="w-full max-w-xl rounded-2xl border border-zinc-800 bg-zinc-900/60 p-8 shadow-xl">
+    <main className="flex min-h-screen items-center justify-center bg-canvas p-6 text-text">
+      <div className="w-full max-w-xl rounded-2xl border border-border bg-surface/60 p-8 shadow-xl">
         <h1 className="text-xl font-semibold">Nova garagem</h1>
-        <p className="mt-1 text-sm text-zinc-400">
+        <p className="mt-1 text-sm text-text-muted">
           Você será o administrador (OWNER) desta garagem. Pode criar quantas garagens precisar.
         </p>
 
@@ -106,7 +106,7 @@ export default function NovaGaragemPage() {
               pattern="[a-z0-9-]+"
               title="Use apenas letras minúsculas, números e hífens"
             />
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="mt-1 text-xs text-text-muted">
               Será usado na URL: /{slug || "sua-garagem"}
             </p>
           </div>
@@ -137,17 +137,17 @@ export default function NovaGaragemPage() {
           </div>
 
           {erro && (
-            <p role="alert" className="rounded-lg border border-red-900 bg-red-950/40 px-3 py-2 text-sm text-red-300">
+            <p role="alert" className="rounded-lg border border-danger bg-danger/40 px-3 py-2 text-sm text-danger">
               {erro}
             </p>
           )}
 
           <div className="flex items-center justify-between pt-2">
-            <Link href="/" className="text-sm text-zinc-400 hover:text-zinc-200">Voltar</Link>
+            <Link href="/" className="text-sm text-text-muted hover:text-text">Voltar</Link>
             <button
               type="submit"
               disabled={enviando}
-              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-500 disabled:opacity-60"
+              className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand disabled:opacity-60"
             >
               {enviando ? "Criando..." : "Criar garagem"}
             </button>

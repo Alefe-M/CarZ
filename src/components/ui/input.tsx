@@ -11,14 +11,14 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="relative flex items-center w-full">
         {icon && (
-          <div className="absolute left-3 text-zinc-400 pointer-events-none flex items-center justify-center">
+          <div className="absolute left-3 text-text-muted pointer-events-none flex items-center justify-center">
             {icon}
           </div>
         )}
         <input
           type={type}
           className={cn(
-            "flex h-9 w-full rounded-lg border border-zinc-700/80 bg-zinc-950/60 px-3 py-1 text-sm text-zinc-100 shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:border-primary disabled:cursor-not-allowed disabled:opacity-50",
+            "flex h-9 w-full rounded-lg border border-border/80 bg-canvas/60 px-3 py-1 text-sm text-text shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary focus-visible:border-primary disabled:cursor-not-allowed disabled:opacity-50",
             icon && "pl-9",
             className
           )}

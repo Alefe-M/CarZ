@@ -72,13 +72,13 @@ export default function DashboardPage() {
       {/* Top Banner & Quick Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-100 flex items-center gap-2">
+          <h1 className="text-2xl font-bold tracking-tight text-text flex items-center gap-2">
             <span>Visão Geral</span>
-            <span className="text-xs font-normal text-zinc-400 bg-zinc-900 px-2 py-0.5 rounded-md border border-zinc-800">
+            <span className="text-xs font-normal text-text-muted bg-surface px-2 py-0.5 rounded-md border border-border">
               {garage.name}
             </span>
           </h1>
-          <p className="text-xs text-zinc-400 mt-0.5">
+          <p className="text-xs text-text-muted mt-0.5">
             Acompanhamento em tempo real do ciclo de vida dos veículos, despesas e margem comercial.
           </p>
         </div>
@@ -88,7 +88,7 @@ export default function DashboardPage() {
           <Link href={`/${garage.slug}/veiculos/novo`}>
             <Button
               size="sm"
-              className="bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs shadow-sm gap-1.5"
+              className="bg-brand hover:bg-brand text-white font-semibold text-xs shadow-sm gap-1.5"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Nova Entrada (FIPE)</span>
@@ -99,7 +99,7 @@ export default function DashboardPage() {
             size="sm"
             variant="outline"
             onClick={() => handleOpenExpense()}
-            className="text-xs gap-1.5 border-amber-500/30 text-amber-300 hover:bg-amber-500/10"
+            className="text-xs gap-1.5 border-warning/30 text-warning hover:bg-warning/10"
           >
             <Wrench className="h-3.5 w-3.5" />
             <span>Lançar Gasto / Peça</span>
@@ -120,23 +120,23 @@ export default function DashboardPage() {
       {/* 1. Top 4 KPI Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Estoque Ativo */}
-        <Card className="border-zinc-800/90 bg-zinc-900/60">
+        <Card className="border-border/90 bg-surface/60">
           <CardHeader className="pb-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-zinc-400">Estoque Ativo</span>
-              <div className="p-1.5 rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/20">
+              <span className="text-xs font-medium text-text-muted">Estoque Ativo</span>
+              <div className="p-1.5 rounded-lg bg-brand/10 text-brand border border-brand/20">
                 <Car className="h-4 w-4" />
               </div>
             </div>
-            <CardTitle className="text-2xl font-bold text-zinc-100">
+            <CardTitle className="text-2xl font-bold text-text">
               {activeVehicles.length}{" "}
-              <span className="text-xs font-normal text-zinc-400">veículos</span>
+              <span className="text-xs font-normal text-text-muted">veículos</span>
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-xs text-zinc-400">
+            <div className="text-xs text-text-muted">
               Valor investido:{" "}
-              <span className="font-semibold text-zinc-200">
+              <span className="font-semibold text-text">
                 {formatCurrency(totalActiveCapital)}
               </span>
             </div>
@@ -144,26 +144,26 @@ export default function DashboardPage() {
         </Card>
 
         {/* Card 2: Em Preparação (com desdobramento Peças x Mão de Obra) */}
-        <Card className="border-amber-500/30 bg-amber-950/10">
+        <Card className="border-warning/30 bg-warning/10">
           <CardHeader className="pb-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-amber-300">Em Preparação</span>
-              <div className="p-1.5 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-500/30">
+              <span className="text-xs font-medium text-warning">Em Preparação</span>
+              <div className="p-1.5 rounded-lg bg-warning/20 text-warning border border-warning/30">
                 <Wrench className="h-4 w-4" />
               </div>
             </div>
-            <CardTitle className="text-2xl font-bold text-amber-400">
+            <CardTitle className="text-2xl font-bold text-warning">
               {prepVehicles.length}{" "}
-              <span className="text-xs font-normal text-zinc-400">veículos</span>
+              <span className="text-xs font-normal text-text-muted">veículos</span>
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="flex items-center gap-1.5 text-[11px]">
-              <span className="text-cyan-400 font-medium">
+              <span className="text-info font-medium">
                 Peças: {formatCurrency(totalPrepParts)}
               </span>
-              <span className="text-zinc-600">•</span>
-              <span className="text-violet-400 font-medium">
+              <span className="text-text-muted">•</span>
+              <span className="text-info font-medium">
                 Serviços: {formatCurrency(totalPrepLabor)}
               </span>
             </div>
@@ -171,20 +171,20 @@ export default function DashboardPage() {
         </Card>
 
         {/* Card 3: Lucro Bruto do Mês */}
-        <Card className="border-emerald-500/30 bg-emerald-950/10">
+        <Card className="border-success/30 bg-success/10">
           <CardHeader className="pb-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-emerald-300">Lucro Bruto do Mês</span>
-              <div className="p-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+              <span className="text-xs font-medium text-success">Lucro Bruto do Mês</span>
+              <div className="p-1.5 rounded-lg bg-success/20 text-success border border-success/30">
                 <TrendingUp className="h-4 w-4" />
               </div>
             </div>
-            <CardTitle className="text-2xl font-bold text-emerald-400">
+            <CardTitle className="text-2xl font-bold text-success">
               {formatCurrency(totalGrossProfit)}
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="flex items-center text-xs text-emerald-400/90 font-medium">
+            <div className="flex items-center text-xs text-success/90 font-medium">
               <ArrowUpRight className="h-3.5 w-3.5 mr-1" />
               <span>Margem média de {formatPercent(avgMargin)}</span>
             </div>
@@ -192,21 +192,21 @@ export default function DashboardPage() {
         </Card>
 
         {/* Card 4: Giro Médio de Estoque */}
-        <Card className="border-zinc-800/90 bg-zinc-900/60">
+        <Card className="border-border/90 bg-surface/60">
           <CardHeader className="pb-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-zinc-400">Giro Médio de Estoque</span>
-              <div className="p-1.5 rounded-lg bg-purple-500/10 text-purple-400 border border-purple-500/20">
+              <span className="text-xs font-medium text-text-muted">Giro Médio de Estoque</span>
+              <div className="p-1.5 rounded-lg bg-info/10 text-info border border-info/20">
                 <Clock className="h-4 w-4" />
               </div>
             </div>
-            <CardTitle className="text-2xl font-bold text-zinc-100">
-              28 <span className="text-xs font-normal text-zinc-400">dias</span>
+            <CardTitle className="text-2xl font-bold text-text">
+              28 <span className="text-xs font-normal text-text-muted">dias</span>
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-xs text-zinc-400">
-              Meta da loja: <span className="font-semibold text-zinc-300">≤ 35 dias</span>
+            <div className="text-xs text-text-muted">
+              Meta da loja: <span className="font-semibold text-text-muted">≤ 35 dias</span>
             </div>
           </CardContent>
         </Card>
@@ -216,22 +216,22 @@ export default function DashboardPage() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-bold text-zinc-100">
+            <h2 className="text-lg font-bold text-text">
               Pipeline de Veículos (3 Etapas)
             </h2>
-            <p className="text-xs text-zinc-400">
+            <p className="text-xs text-text-muted">
               Ciclo operacional: [1. Preparação] ➔ [2. À Venda] ➔ [3. Vendido]
             </p>
           </div>
 
           {/* Toggle Kanban / Table */}
-          <div className="flex items-center rounded-lg bg-zinc-900 p-1 border border-zinc-800">
+          <div className="flex items-center rounded-lg bg-surface p-1 border border-border">
             <button
               onClick={() => setViewMode("kanban")}
               className={`flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
                 viewMode === "kanban"
-                  ? "bg-zinc-800 text-zinc-100 shadow-xs"
-                  : "text-zinc-400 hover:text-zinc-200"
+                  ? "bg-surface-raised text-text shadow-xs"
+                  : "text-text-muted hover:text-text"
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5" />
@@ -241,8 +241,8 @@ export default function DashboardPage() {
               onClick={() => setViewMode("table")}
               className={`flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
                 viewMode === "table"
-                  ? "bg-zinc-800 text-zinc-100 shadow-xs"
-                  : "text-zinc-400 hover:text-zinc-200"
+                  ? "bg-surface-raised text-text shadow-xs"
+                  : "text-text-muted hover:text-text"
               }`}
             >
               <List className="h-3.5 w-3.5" />
@@ -269,13 +269,13 @@ export default function DashboardPage() {
       {/* 3. Analytics Breakdown: Peças vs Mão de Obra & DRE Preview */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Maintenance Cost Split Widget */}
-        <Card className="border-zinc-800/90 bg-zinc-900/60 lg:col-span-1">
+        <Card className="border-border/90 bg-surface/60 lg:col-span-1">
           <CardHeader>
             <div className="flex items-center justify-between">
-              <CardTitle className="text-sm font-semibold text-zinc-200">
+              <CardTitle className="text-sm font-semibold text-text">
                 Divisão de Gastos de Manutenção
               </CardTitle>
-              <PieIcon className="h-4 w-4 text-zinc-400" />
+              <PieIcon className="h-4 w-4 text-text-muted" />
             </div>
             <CardDescription>
               Apropriação entre Peças compradas e Mão de Obra terceirizada/serviços.
@@ -285,36 +285,36 @@ export default function DashboardPage() {
             {/* Visual Bar Split */}
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs">
-                <span className="text-cyan-400 font-medium">
+                <span className="text-info font-medium">
                   Peças: {partsPercentage.toFixed(1)}%
                 </span>
-                <span className="text-violet-400 font-medium">
+                <span className="text-info font-medium">
                   Mão de Obra: {laborPercentage.toFixed(1)}%
                 </span>
               </div>
-              <div className="h-3 w-full rounded-full bg-zinc-800 overflow-hidden flex">
+              <div className="h-3 w-full rounded-full bg-surface-raised overflow-hidden flex">
                 <div
-                  className="bg-cyan-500 transition-all duration-500"
+                  className="bg-info transition-all duration-500"
                   style={{ width: `${partsPercentage}%` }}
                 />
                 <div
-                  className="bg-violet-500 transition-all duration-500"
+                  className="bg-info transition-all duration-500"
                   style={{ width: `${laborPercentage}%` }}
                 />
               </div>
             </div>
 
             {/* Numeric Indicators */}
-            <div className="grid grid-cols-2 gap-3 pt-2 border-t border-zinc-800/80 text-xs">
+            <div className="grid grid-cols-2 gap-3 pt-2 border-t border-border/80 text-xs">
               <div>
-                <div className="text-[10px] text-zinc-400">Total em Peças</div>
-                <div className="font-bold text-cyan-400 text-sm">
+                <div className="text-[10px] text-text-muted">Total em Peças</div>
+                <div className="font-bold text-info text-sm">
                   {formatCurrency(allParts)}
                 </div>
               </div>
               <div>
-                <div className="text-[10px] text-zinc-400">Total em Mão de Obra</div>
-                <div className="font-bold text-violet-400 text-sm">
+                <div className="text-[10px] text-text-muted">Total em Mão de Obra</div>
+                <div className="font-bold text-info text-sm">
                   {formatCurrency(allLabor)}
                 </div>
               </div>
@@ -323,15 +323,15 @@ export default function DashboardPage() {
         </Card>
 
         {/* DRE Sintético Preview */}
-        <Card className="border-zinc-800/90 bg-zinc-900/60 lg:col-span-2">
+        <Card className="border-border/90 bg-surface/60 lg:col-span-2">
           <CardHeader>
             <div className="flex items-center justify-between">
-              <CardTitle className="text-sm font-semibold text-zinc-200">
+              <CardTitle className="text-sm font-semibold text-text">
                 Demonstrativo de Resultado do Exercício (DRE Sintético)
               </CardTitle>
               <Link
                 href={`/${garage.slug}/relatorios`}
-                className="text-xs text-blue-400 hover:text-blue-300 font-medium"
+                className="text-xs text-brand hover:text-brand font-medium"
               >
                 Ver Relatório Completo →
               </Link>
@@ -342,35 +342,35 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent>
             <div className="space-y-2 text-xs">
-              <div className="flex justify-between py-1 border-b border-zinc-800/60">
-                <span className="text-zinc-400">(+) Receita Bruta de Vendas</span>
-                <span className="font-bold text-zinc-100">
+              <div className="flex justify-between py-1 border-b border-border/60">
+                <span className="text-text-muted">(+) Receita Bruta de Vendas</span>
+                <span className="font-bold text-text">
                   {formatCurrency(totalRevenue)}
                 </span>
               </div>
-              <div className="flex justify-between py-1 border-b border-zinc-800/60">
-                <span className="text-rose-400">(-) Custo dos Veículos Vendidos (CMV)</span>
-                <span className="font-medium text-rose-400">
+              <div className="flex justify-between py-1 border-b border-border/60">
+                <span className="text-danger">(-) Custo dos Veículos Vendidos (CMV)</span>
+                <span className="font-medium text-danger">
                   {formatCurrency(totalRevenue - totalGrossProfit)}
                 </span>
               </div>
-              <div className="flex justify-between py-1 border-b border-zinc-800/60 font-semibold">
-                <span className="text-emerald-400">(=) Lucro Bruto Realizado</span>
-                <span className="text-emerald-400">
+              <div className="flex justify-between py-1 border-b border-border/60 font-semibold">
+                <span className="text-success">(=) Lucro Bruto Realizado</span>
+                <span className="text-success">
                   {formatCurrency(totalGrossProfit)}
                 </span>
               </div>
-              <div className="flex justify-between py-1 border-b border-zinc-800/60">
-                <span className="text-amber-400">(-) Despesas Gerais Fixas (Pátio, Aluguel, Anúncios)</span>
-                <span className="font-medium text-amber-400">
+              <div className="flex justify-between py-1 border-b border-border/60">
+                <span className="text-warning">(-) Despesas Gerais Fixas (Pátio, Aluguel, Anúncios)</span>
+                <span className="font-medium text-warning">
                   {formatCurrency(
                     generalExpenses.reduce((acc, ge) => acc + ge.amount, 0)
                   )}
                 </span>
               </div>
-              <div className="flex justify-between py-2 font-bold text-sm bg-zinc-950/60 px-3 rounded-lg border border-zinc-800/80 mt-2">
-                <span className="text-zinc-200">(=) Resultado Líquido da Operação</span>
-                <span className="text-emerald-400">
+              <div className="flex justify-between py-2 font-bold text-sm bg-canvas/60 px-3 rounded-lg border border-border/80 mt-2">
+                <span className="text-text">(=) Resultado Líquido da Operação</span>
+                <span className="text-success">
                   {formatCurrency(
                     totalGrossProfit -
                       generalExpenses.reduce((acc, ge) => acc + ge.amount, 0)

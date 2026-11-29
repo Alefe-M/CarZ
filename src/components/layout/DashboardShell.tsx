@@ -35,7 +35,7 @@ export function DashboardShell({
 
   return (
     <GarageProvider initialSlug={garageSlug}>
-      <div className="flex min-h-screen bg-zinc-950 text-zinc-100">
+      <div className="flex min-h-screen bg-canvas text-text">
         {/* Desktop Collapsible Sidebar */}
         <Sidebar />
 

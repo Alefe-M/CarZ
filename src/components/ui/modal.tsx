@@ -43,27 +43,27 @@ export function Modal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-black/75 transition-opacity"
         onClick={onClose}
       />
 
       {/* Modal Dialog Card */}
       <div
         className={cn(
-          "relative z-50 w-full max-w-lg rounded-xl border border-zinc-800 bg-zinc-900/95 p-6 shadow-2xl transition-all duration-200",
+          "relative z-50 w-full max-w-lg rounded-xl border border-border bg-surface/95 p-6 shadow-2xl transition-all duration-200",
           className
         )}
       >
-        <div className="flex items-start justify-between pb-3 border-b border-zinc-800">
+        <div className="flex items-start justify-between pb-3 border-b border-border">
           <div>
-            <h2 className="text-lg font-semibold text-zinc-100">{title}</h2>
+            <h2 className="text-lg font-semibold text-text">{title}</h2>
             {description && (
-              <p className="mt-1 text-xs text-zinc-400">{description}</p>
+              <p className="mt-1 text-xs text-text-muted">{description}</p>
             )}
           </div>
           <button
             onClick={onClose}
-            className="rounded-lg p-1 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100 transition-colors"
+            className="rounded-lg p-1 text-text-muted hover:bg-surface-raised hover:text-text transition-colors"
           >
             <X className="h-5 w-5" />
           </button>

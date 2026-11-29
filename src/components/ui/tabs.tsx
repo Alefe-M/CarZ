@@ -21,7 +21,7 @@ export function Tabs({ tabs, activeTab, onChange, className }: TabsProps) {
   return (
     <div
       className={cn(
-        "flex space-x-1 rounded-xl bg-zinc-900/80 p-1 border border-zinc-800",
+        "flex space-x-1 rounded-xl bg-surface/80 p-1 border border-border",
         className
       )}
     >
@@ -34,8 +34,8 @@ export function Tabs({ tabs, activeTab, onChange, className }: TabsProps) {
             className={cn(
               "flex items-center space-x-2 rounded-lg px-3.5 py-1.5 text-xs font-medium transition-all duration-150",
               isActive
-                ? "bg-zinc-800 text-zinc-100 shadow-sm"
-                : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/40"
+                ? "bg-surface-raised text-text shadow-sm"
+                : "text-text-muted hover:text-text hover:bg-surface-raised/40"
             )}
           >
             {tab.icon}
@@ -45,8 +45,8 @@ export function Tabs({ tabs, activeTab, onChange, className }: TabsProps) {
                 className={cn(
                   "ml-1.5 rounded-full px-2 py-0.5 text-[10px] font-bold",
                   isActive
-                    ? "bg-zinc-700 text-zinc-200"
-                    : "bg-zinc-800 text-zinc-400"
+                    ? "bg-surface-raised text-text"
+                    : "bg-surface-raised text-text-muted"
                 )}
               >
                 {tab.badge}

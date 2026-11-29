@@ -62,10 +62,10 @@ export default function VehiclesPage() {
       {/* Header & New Vehicle Action */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-100">
+          <h1 className="text-2xl font-bold tracking-tight text-text">
             Estoque de Veículos
           </h1>
-          <p className="text-xs text-zinc-400 mt-0.5">
+          <p className="text-xs text-text-muted mt-0.5">
             Gerencie veículos pelas 3 etapas de ciclo de vida com dossiê financeiro integrado.
           </p>
         </div>
@@ -73,7 +73,7 @@ export default function VehiclesPage() {
         <Link href={`/${garage.slug}/veiculos/novo`}>
           <Button
             size="sm"
-            className="bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs shadow-sm gap-1.5"
+            className="bg-brand hover:bg-brand text-white font-semibold text-xs shadow-sm gap-1.5"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Nova Entrada (FIPE)</span>
@@ -82,15 +82,15 @@ export default function VehiclesPage() {
       </div>
 
       {/* Filter & Search Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-zinc-900/60 p-3 rounded-xl border border-zinc-800">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-surface/60 p-3 rounded-xl border border-border">
         {/* Stage Filter Buttons */}
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             onClick={() => setStatusFilter("ALL")}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
               statusFilter === "ALL"
-                ? "bg-zinc-800 text-zinc-100 shadow-xs border border-zinc-700"
-                : "text-zinc-400 hover:text-zinc-200"
+                ? "bg-surface-raised text-text shadow-xs border border-border"
+                : "text-text-muted hover:text-text"
             }`}
           >
             Todos ({vehicles.length})
@@ -99,12 +99,12 @@ export default function VehiclesPage() {
             onClick={() => setStatusFilter("PREPARACAO")}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 ${
               statusFilter === "PREPARACAO"
-                ? "bg-amber-500/20 text-amber-300 border border-amber-500/40"
-                : "text-zinc-400 hover:text-zinc-200"
+                ? "bg-warning/20 text-warning border border-warning/40"
+                : "text-text-muted hover:text-text"
             }`}
           >
             <span>🟡 Preparação</span>
-            <span className="bg-amber-500/20 px-1.5 py-0.2 rounded-full text-[10px]">
+            <span className="bg-warning/20 px-1.5 py-0.2 rounded-full text-[10px]">
               {prepCount}
             </span>
           </button>
@@ -112,12 +112,12 @@ export default function VehiclesPage() {
             onClick={() => setStatusFilter("A_VENDA")}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 ${
               statusFilter === "A_VENDA"
-                ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
-                : "text-zinc-400 hover:text-zinc-200"
+                ? "bg-success/20 text-success border border-success/40"
+                : "text-text-muted hover:text-text"
             }`}
           >
             <span>🟢 À Venda</span>
-            <span className="bg-emerald-500/20 px-1.5 py-0.2 rounded-full text-[10px]">
+            <span className="bg-success/20 px-1.5 py-0.2 rounded-full text-[10px]">
               {forSaleCount}
             </span>
           </button>
@@ -125,12 +125,12 @@ export default function VehiclesPage() {
             onClick={() => setStatusFilter("VENDIDO")}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 ${
               statusFilter === "VENDIDO"
-                ? "bg-purple-500/20 text-purple-300 border border-purple-500/40"
-                : "text-zinc-400 hover:text-zinc-200"
+                ? "bg-info/20 text-info border border-info/40"
+                : "text-text-muted hover:text-text"
             }`}
           >
             <span>🟣 Vendidos</span>
-            <span className="bg-purple-500/20 px-1.5 py-0.2 rounded-full text-[10px]">
+            <span className="bg-info/20 px-1.5 py-0.2 rounded-full text-[10px]">
               {soldCount}
             </span>
           </button>
@@ -143,18 +143,18 @@ export default function VehiclesPage() {
               placeholder="Buscar placa, modelo..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              icon={<Search className="h-3.5 w-3.5 text-zinc-400" />}
-              className="h-8 text-xs bg-zinc-950/80"
+              icon={<Search className="h-3.5 w-3.5 text-text-muted" />}
+              className="h-8 text-xs bg-canvas/80"
             />
           </div>
 
-          <div className="flex items-center rounded-lg bg-zinc-950 p-1 border border-zinc-800 shrink-0">
+          <div className="flex items-center rounded-lg bg-canvas p-1 border border-border shrink-0">
             <button
               onClick={() => setViewMode("grid")}
               className={`p-1.5 rounded-md transition-colors ${
                 viewMode === "grid"
-                  ? "bg-zinc-800 text-zinc-100"
-                  : "text-zinc-400 hover:text-zinc-200"
+                  ? "bg-surface-raised text-text"
+                  : "text-text-muted hover:text-text"
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5" />
@@ -163,8 +163,8 @@ export default function VehiclesPage() {
               onClick={() => setViewMode("table")}
               className={`p-1.5 rounded-md transition-colors ${
                 viewMode === "table"
-                  ? "bg-zinc-800 text-zinc-100"
-                  : "text-zinc-400 hover:text-zinc-200"
+                  ? "bg-surface-raised text-text"
+                  : "text-text-muted hover:text-text"
               }`}
             >
               <List className="h-3.5 w-3.5" />
@@ -177,7 +177,7 @@ export default function VehiclesPage() {
       {viewMode === "grid" ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredVehicles.length === 0 ? (
-            <div className="col-span-full py-12 text-center text-zinc-500 text-sm">
+            <div className="col-span-full py-12 text-center text-text-muted text-sm">
               Nenhum veículo encontrado com os filtros selecionados.
             </div>
           ) : (

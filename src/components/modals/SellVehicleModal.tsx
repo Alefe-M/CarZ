@@ -111,7 +111,7 @@ export function SellVehicleModal({
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Veículo Selecionado */}
         <div>
-          <label className="text-xs font-medium text-zinc-300 block mb-1">
+          <label className="text-xs font-medium text-text-muted block mb-1">
             Veículo Sendo Vendido
           </label>
           <select
@@ -123,7 +123,7 @@ export function SellVehicleModal({
                 setFinalSalePrice(found.targetSalePrice);
               }
             }}
-            className="flex h-9 w-full rounded-lg border border-zinc-700/80 bg-zinc-950/80 px-3 py-1 text-xs text-zinc-100 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className="flex h-9 w-full rounded-lg border border-border/80 bg-canvas/80 px-3 py-1 text-xs text-text focus:outline-none focus:ring-1 focus:ring-brand"
             required
           >
             {forSaleVehicles.map((v) => (
@@ -137,7 +137,7 @@ export function SellVehicleModal({
         {/* Cliente e Forma de Pagamento */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="text-xs font-medium text-zinc-300 block mb-1">
+            <label className="text-xs font-medium text-text-muted block mb-1">
               Nome do Comprador / Cliente
             </label>
             <Input
@@ -150,23 +150,23 @@ export function SellVehicleModal({
           </div>
 
           <div>
-            <label className="text-xs font-medium text-zinc-300 block mb-1">CPF/CNPJ do Cliente</label>
+            <label className="text-xs font-medium text-text-muted block mb-1">CPF/CNPJ do Cliente</label>
             <Input placeholder="Somente números ou formatado" value={customerDocument} onChange={(e) => setCustomerDocument(e.target.value)} required className="text-xs" />
           </div>
 
           <div>
-            <label className="text-xs font-medium text-zinc-300 block mb-1">Telefone do Cliente</label>
+            <label className="text-xs font-medium text-text-muted block mb-1">Telefone do Cliente</label>
             <Input placeholder="(11) 99999-9999" value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} required className="text-xs" />
           </div>
 
           <div>
-            <label className="text-xs font-medium text-zinc-300 block mb-1">
+            <label className="text-xs font-medium text-text-muted block mb-1">
               Forma de Pagamento
             </label>
             <select
               value={paymentMethod}
               onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)}
-              className="flex h-9 w-full rounded-lg border border-zinc-700/80 bg-zinc-950/80 px-3 py-1 text-xs text-zinc-100 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="flex h-9 w-full rounded-lg border border-border/80 bg-canvas/80 px-3 py-1 text-xs text-text focus:outline-none focus:ring-1 focus:ring-brand"
             >
               <option value={PaymentMethod.A_VISTA_PIX}>À Vista (PIX)</option>
               <option value={PaymentMethod.A_VISTA_TED}>À Vista (TED/Transferência)</option>
@@ -180,7 +180,7 @@ export function SellVehicleModal({
         {/* Valores e Comissões */}
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="text-xs font-medium text-zinc-300 block mb-1">
+            <label className="text-xs font-medium text-text-muted block mb-1">
               Preço Final Fechado (R$)
             </label>
             <Input
@@ -198,7 +198,7 @@ export function SellVehicleModal({
           </div>
 
           <div>
-            <label className="text-xs font-medium text-zinc-300 block mb-1">
+            <label className="text-xs font-medium text-text-muted block mb-1">
               Comissão do Vendedor (R$)
             </label>
             <Input
@@ -216,31 +216,31 @@ export function SellVehicleModal({
         </div>
 
         {/* Simulação de Lucratividade em Tempo Real */}
-        <div className="rounded-xl border border-zinc-800 bg-zinc-950/70 p-3 space-y-2">
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+        <div className="rounded-xl border border-border bg-canvas/70 p-3 space-y-2">
+          <div className="flex items-center justify-between text-xs text-text-muted">
             <span>Custo Acumulado do Carro:</span>
-            <span className="font-semibold text-zinc-200">{formatCurrency(costNum)}</span>
+            <span className="font-semibold text-text">{formatCurrency(costNum)}</span>
           </div>
-          <div className="flex items-center justify-between text-xs text-zinc-400">
+          <div className="flex items-center justify-between text-xs text-text-muted">
             <span>Lucro Bruto Realizado:</span>
-            <span className={grossProfit >= 0 ? "text-emerald-400 font-bold" : "text-rose-400 font-bold"}>
+            <span className={grossProfit >= 0 ? "text-success font-bold" : "text-danger font-bold"}>
               {formatCurrency(grossProfit)} ({formatPercent(grossMargin)})
             </span>
           </div>
-          <div className="flex items-center justify-between text-xs text-zinc-400 border-t border-zinc-800 pt-1.5">
-            <span className="font-medium text-zinc-300">Lucro Líquido Final:</span>
-            <span className="text-sm font-extrabold text-emerald-400">
+          <div className="flex items-center justify-between text-xs text-text-muted border-t border-border pt-1.5">
+            <span className="font-medium text-text-muted">Lucro Líquido Final:</span>
+            <span className="text-sm font-extrabold text-success">
               {formatCurrency(netProfit)}
             </span>
           </div>
         </div>
 
         {/* Seção Trade-in (Veículo na Troca) */}
-        <div className="rounded-xl border border-blue-500/20 bg-blue-950/10 p-3.5 space-y-3">
+        <div className="rounded-xl border border-brand/20 bg-brand/10 p-3.5 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <ArrowLeftRight className="h-4 w-4 text-blue-400" />
-              <span className="text-xs font-semibold text-zinc-200">
+              <ArrowLeftRight className="h-4 w-4 text-brand" />
+              <span className="text-xs font-semibold text-text">
                 Receber Veículo na Troca (Trade-in)
               </span>
             </div>
@@ -251,20 +251,20 @@ export function SellVehicleModal({
                 onChange={(e) => setHasTradeIn(e.target.checked)}
                 className="sr-only peer"
               />
-              <div className="w-9 h-5 bg-zinc-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
+              <div className="w-9 h-5 bg-surface-raised peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand"></div>
             </label>
           </div>
 
           {hasTradeIn && (
-            <div className="space-y-2.5 pt-2 border-t border-blue-500/20 animate-in fade-in-0 duration-200">
-              <p className="text-[11px] text-blue-300/80">
+            <div className="space-y-2.5 pt-2 border-t border-brand/20 animate-in fade-in-0 duration-200">
+              <p className="text-[11px] text-brand/80">
                 O veículo recebido na troca entrará automaticamente no estoque com status{" "}
-                <span className="font-bold text-amber-400">[PREPARAÇÃO]</span> pelo valor acordado.
+                <span className="font-bold text-warning">[PREPARAÇÃO]</span> pelo valor acordado.
               </p>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 <div>
-                  <label className="text-[10px] font-medium text-zinc-400 block mb-0.5">
+                  <label className="text-[10px] font-medium text-text-muted block mb-0.5">
                     Marca
                   </label>
                   <Input
@@ -276,7 +276,7 @@ export function SellVehicleModal({
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] font-medium text-zinc-400 block mb-0.5">
+                  <label className="text-[10px] font-medium text-text-muted block mb-0.5">
                     Modelo
                   </label>
                   <Input
@@ -288,7 +288,7 @@ export function SellVehicleModal({
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] font-medium text-zinc-400 block mb-0.5">
+                  <label className="text-[10px] font-medium text-text-muted block mb-0.5">
                     Placa
                   </label>
                   <Input
@@ -303,7 +303,7 @@ export function SellVehicleModal({
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-[10px] font-medium text-zinc-400 block mb-0.5">
+                  <label className="text-[10px] font-medium text-text-muted block mb-0.5">
                     Versão
                   </label>
                   <Input
@@ -314,7 +314,7 @@ export function SellVehicleModal({
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] font-medium text-amber-400 block mb-0.5">
+                  <label className="text-[10px] font-medium text-warning block mb-0.5">
                     Valor Acordado na Troca (R$)
                   </label>
                   <Input
@@ -327,7 +327,7 @@ export function SellVehicleModal({
                         e.target.value === "" ? "" : parseFloat(e.target.value)
                       )
                     }
-                    className="text-xs h-8 border-amber-500/40"
+                    className="text-xs h-8 border-warning/40"
                     required={hasTradeIn}
                   />
                 </div>
@@ -337,7 +337,7 @@ export function SellVehicleModal({
         </div>
 
         {/* Buttons */}
-        <div className="flex justify-end space-x-2 pt-2 border-t border-zinc-800">
+        <div className="flex justify-end space-x-2 pt-2 border-t border-border">
           <Button
             type="button"
             variant="outline"
@@ -351,7 +351,7 @@ export function SellVehicleModal({
             type="submit"
             size="sm"
             disabled={submitting || saleNum <= 0 || !customerName || !customerDocument || !customerPhone}
-            className="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold"
+            className="bg-success hover:bg-success text-white font-semibold"
           >
             {submitting ? "Finalizando..." : "Confirmar Venda"}
           </Button>
