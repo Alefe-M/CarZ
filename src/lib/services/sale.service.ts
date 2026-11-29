@@ -146,17 +146,18 @@ export class SaleService {
               renavam: tradeIn.renavam || null,
               brand: tradeIn.brand,
               model: tradeIn.model,
+              version: tradeIn.notes || undefined,
               yearManufacture: tradeIn.yearManufacture || tradeIn.yearModel,
               yearModel: tradeIn.yearModel,
-              color: tradeIn.color,
-              mileageIn: tradeIn.mileageIn,
-              mileageCurrent: tradeIn.mileageIn,
+              color: tradeIn.color || "Prata",
+              mileageIn: tradeIn.mileageIn || 0,
+              mileageCurrent: tradeIn.mileageIn || 0,
               status: VehicleStatus.PREPARACAO, // Novo carro entra direto na 1ª Etapa
               acquisitionType: VehicleAcquisitionType.TROCA_TRADE_IN,
               acquisitionDate: new Date(input.saleDate),
               acquisitionPrice: new Decimal(tradeIn.agreedTradeValue),
               tradeInFromSaleId: sale.id, // Vínculo com a venda de origem
-              notes: `Veículo recebido na troca na venda do ${vehicle.brand} ${vehicle.model} (${vehicle.plate}). ${tradeIn.notes || ""}`,
+              notes: `Veículo recebido na troca na venda do ${vehicle.brand} ${vehicle.model} (${vehicle.plate}). ${tradeIn.notes || ""}`.trim(),
             },
           });
         }
