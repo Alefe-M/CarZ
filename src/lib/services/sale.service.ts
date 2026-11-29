@@ -3,6 +3,7 @@ import { CreateSaleTransactionInput } from "../validations/sale.schema";
 import { calculateDirectCost, calculateProfitAndMargins } from "../calculations";
 import { Prisma, VehicleAcquisitionType, VehicleStatus } from "@prisma/client";
 import Decimal from "decimal.js";
+import { recordAudit } from "../audit";
 
 /**
  * Erro de regra de negócio com mensagem segura para exibir ao usuário.
@@ -124,12 +125,30 @@ export class SaleService {
           },
         });
 
+        await recordAudit(tx, {
+          garageId,
+          userId: sellerUserId,
+          action: "CREATE",
+          entity: "sale",
+          entityId: sale.id,
+          after: { vehicleId: vehicle.id, finalSalePrice: input.finalSalePrice, paymentMethod: input.paymentMethod, tradeInValue: tradeInValue },
+        });
+
         // 5. Altera o status do veículo vendido para 3ª Etapa: VENDIDO
         await tx.vehicle.update({
           where: { id: vehicle.id },
           data: {
             status: VehicleStatus.VENDIDO,
           },
+        });
+        await recordAudit(tx, {
+          garageId,
+          userId: sellerUserId,
+          action: "UPDATE_STATUS",
+          entity: "vehicle",
+          entityId: vehicle.id,
+          before: { status: vehicle.status },
+          after: { status: VehicleStatus.VENDIDO, motivo: "venda", saleId: sale.id },
         });
 
         // 6. REGRA ESPECIAL DE TRADE-IN (Carro na Troca):

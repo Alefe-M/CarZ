@@ -81,6 +81,14 @@ export function GarageSwitcher({ className }: { className?: string }) {
               );
             })}
           </div>
+          <div className="mt-1 border-t border-zinc-800 pt-1">
+            <a
+              href="/nova-garagem"
+              className="flex w-full items-center rounded-lg px-2.5 py-2 text-xs font-medium text-blue-400 hover:bg-zinc-800/60 hover:text-blue-300"
+            >
+              + Nova garagem
+            </a>
+          </div>
         </div>
       )}
     </div>

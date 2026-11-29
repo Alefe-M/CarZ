@@ -25,13 +25,14 @@ export async function POST(
   { params }: { params: Promise<{ garageId: string }> }
 ) {
   try {
-    await authorizeGarageRequest(request, (await params).garageId, GarageRole.GERENTE);
+    const { userId } = await authorizeGarageRequest(request, (await params).garageId, GarageRole.GERENTE);
     const body = await request.json();
     const validatedData = CreateGeneralExpenseSchema.parse(body);
 
     const expense = await ExpenseService.createGeneralExpense(
       (await params).garageId,
-      validatedData
+      validatedData,
+      userId
     );
 
     return NextResponse.json(expense, { status: 201 });

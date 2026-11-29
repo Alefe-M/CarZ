@@ -4,6 +4,7 @@ import {
   CreateGeneralExpenseInput,
 } from "../validations/expense.schema";
 import Decimal from "decimal.js";
+import { recordAudit } from "../audit";
 import { VehicleStatus } from "@prisma/client";
 
 export class ExpenseService {
@@ -30,7 +31,8 @@ export class ExpenseService {
     const laborCost = new Decimal(input.laborCost || 0);
     const totalAmount = new Decimal(input.amount || partsCost.plus(laborCost));
 
-    return prisma.vehicleExpense.create({
+    return prisma.$transaction(async (tx) => {
+    const expense = await tx.vehicleExpense.create({
       data: {
         garageId,
         vehicleId: vehicle.id,
@@ -47,6 +49,16 @@ export class ExpenseService {
         createdByUserId: userId,
       },
     });
+    await recordAudit(tx, {
+      garageId,
+      userId,
+      action: "CREATE",
+      entity: "vehicle_expense",
+      entityId: expense.id,
+      after: { vehicleId: expense.vehicleId, category: expense.category, amount: expense.amount.toString() },
+    });
+    return expense;
+    });
   }
 
   /**
@@ -54,9 +66,11 @@ export class ExpenseService {
    */
   static async createGeneralExpense(
     garageId: string,
-    input: CreateGeneralExpenseInput
+    input: CreateGeneralExpenseInput,
+    userId: string
   ) {
-    return prisma.generalExpense.create({
+    return prisma.$transaction(async (tx) => {
+    const expense = await tx.generalExpense.create({
       data: {
         garageId,
         category: input.category,
@@ -71,6 +85,16 @@ export class ExpenseService {
         documentNumber: input.documentNumber,
         notes: input.notes,
       },
+    });
+    await recordAudit(tx, {
+      garageId,
+      userId,
+      action: "CREATE",
+      entity: "general_expense",
+      entityId: expense.id,
+      after: { category: expense.category, amount: expense.amount.toString(), dueDate: input.dueDate },
+    });
+    return expense;
     });
   }
 

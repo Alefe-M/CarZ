@@ -15,8 +15,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
 
 export async function POST(request: NextRequest, { params }: { params: Promise<{ garageId: string }> }) {
   try {
-    await authorizeGarageRequest(request, (await params).garageId, GarageRole.VENDEDOR);
-    const customer = await CustomerService.createCustomer((await params).garageId, CreateCustomerSchema.parse(await request.json()));
+    const { userId } = await authorizeGarageRequest(request, (await params).garageId, GarageRole.VENDEDOR);
+    const customer = await CustomerService.createCustomer((await params).garageId, CreateCustomerSchema.parse(await request.json()), userId);
     return NextResponse.json(customer, { status: 201 });
   } catch (error: any) {
     return NextResponse.json({ error: error.message || "Erro ao cadastrar cliente.", details: error.errors }, { status: errorStatus(error) });

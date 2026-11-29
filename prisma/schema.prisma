@@ -365,3 +365,23 @@ model SaleTransaction {
   @@index([garageId])
   @@map("sale_transactions")
 }
+
+// ==========================================
+// AUDITORIA (append-only, sem FK para sobreviver a exclusões)
+// ==========================================
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  garageId  String?
+  userId    String?
+  action    String   // CREATE, UPDATE_STATUS, ...
+  entity    String   // vehicle, sale, vehicle_expense, general_expense, customer, ...
+  entityId  String?
+  before    Json?
+  after     Json?
+  createdAt DateTime @default(now())
+
+  @@index([garageId, createdAt])
+  @@index([entity, entityId])
+  @@map("audit_logs")
+}

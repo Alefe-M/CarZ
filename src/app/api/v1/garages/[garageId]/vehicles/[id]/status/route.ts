@@ -9,7 +9,7 @@ export async function PATCH(
   { params }: { params: Promise<{ garageId: string; id: string }> }
 ) {
   try {
-    await authorizeGarageRequest(request, (await params).garageId, GarageRole.GERENTE);
+    const { userId } = await authorizeGarageRequest(request, (await params).garageId, GarageRole.GERENTE);
     const body = await request.json();
     const validatedData = UpdateVehicleStatusSchema.parse(body);
 
@@ -17,7 +17,8 @@ export async function PATCH(
       (await params).garageId,
       (await params).id,
       validatedData.status,
-      validatedData.notes
+      validatedData.notes,
+      userId
     );
 
     return NextResponse.json(vehicle);

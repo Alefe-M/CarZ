@@ -8,6 +8,7 @@ import {
 } from "../calculations";
 import Decimal from "decimal.js";
 import { assertVehicleStatusTransition } from "../vehicle-lifecycle";
+import { recordAudit } from "../audit";
 
 export const DUPLICATE_VEHICLE_MESSAGE =
   "Já existe um veículo cadastrado com esta Placa ou Chassi nesta garagem.";
@@ -152,7 +153,7 @@ export class VehicleService {
   /**
    * 3. Cadastra nova entrada de veículo (inicia na etapa PREPARACAO)
    */
-  static async createVehicle(garageId: string, input: CreateVehicleInput) {
+  static async createVehicle(garageId: string, input: CreateVehicleInput, userId: string) {
     const existing = await prisma.vehicle.findFirst({
       where: {
         garageId,
@@ -165,7 +166,8 @@ export class VehicleService {
     }
 
     try {
-      return await prisma.vehicle.create({
+      return await prisma.$transaction(async (tx) => {
+      const created = await tx.vehicle.create({
         data: {
           garageId,
           plate: input.plate,
@@ -200,6 +202,16 @@ export class VehicleService {
           notes: input.notes,
         },
       });
+      await recordAudit(tx, {
+        garageId,
+        userId,
+        action: "CREATE",
+        entity: "vehicle",
+        entityId: created.id,
+        after: { plate: created.plate, brand: created.brand, model: created.model, status: created.status },
+      });
+      return created;
+      });
     } catch (error) {
       // Corrida entre a verificação prévia e o INSERT: violação de unicidade (garageId+plate / garageId+vin).
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
@@ -216,24 +228,40 @@ export class VehicleService {
     garageId: string,
     vehicleId: string,
     newStatus: VehicleStatus,
-    notes?: string
+    notes: string | undefined,
+    userId: string
   ) {
-    const vehicle = await prisma.vehicle.findFirst({
-      where: { id: vehicleId, garageId },
-    });
+    return prisma.$transaction(async (tx) => {
+      // Leitura dentro da transação para não validar transição sobre estado já alterado.
+      const vehicle = await tx.vehicle.findFirst({
+        where: { id: vehicleId, garageId },
+      });
 
-    if (!vehicle) {
-      throw new Error("Veículo não encontrado.");
-    }
+      if (!vehicle) {
+        throw new Error("Veículo não encontrado.");
+      }
 
-    assertVehicleStatusTransition(vehicle.status, newStatus);
+      assertVehicleStatusTransition(vehicle.status, newStatus);
 
-    return prisma.vehicle.update({
-      where: { id: vehicleId },
-      data: {
-        status: newStatus,
-        notes: notes ? `${vehicle.notes || ""}\n[Status -> ${newStatus}]: ${notes}` : vehicle.notes,
-      },
+      const updated = await tx.vehicle.update({
+        where: { id: vehicleId },
+        data: {
+          status: newStatus,
+          notes: notes ? `${vehicle.notes || ""}\n[Status -> ${newStatus}]: ${notes}` : vehicle.notes,
+        },
+      });
+
+      await recordAudit(tx, {
+        garageId,
+        userId,
+        action: "UPDATE_STATUS",
+        entity: "vehicle",
+        entityId: vehicleId,
+        before: { status: vehicle.status },
+        after: { status: newStatus, notes: notes ?? null },
+      });
+
+      return updated;
     });
   }
 }

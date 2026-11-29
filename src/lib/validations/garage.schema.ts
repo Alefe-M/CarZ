@@ -9,6 +9,8 @@ export const GarageRoleEnum = z.enum([
   "VIEWER",
 ]);
 
+import { isReservedGarageSlug } from "../garage-slugs";
+
 export const CreateGarageSchema = z.object({
   name: z.string().trim().min(2, "Nome da garagem é obrigatório"),
   slug: z
@@ -23,6 +25,9 @@ export const CreateGarageSchema = z.object({
   address: z.string().optional(),
   city: z.string().optional(),
   state: z.string().max(2).optional(),
+}).refine((d) => !isReservedGarageSlug(d.slug), {
+  message: "Este endereço (slug) é reservado pelo sistema. Escolha outro nome.",
+  path: ["slug"],
 });
 
 export const InviteMemberSchema = z.object({
