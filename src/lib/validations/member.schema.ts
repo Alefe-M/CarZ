@@ -3,7 +3,7 @@ import { GarageRoleEnum } from "./garage.schema";
 
 export const CreateInviteSchema = z.object({
   email: z
-    .string({ required_error: "E-mail é obrigatório", invalid_type_error: "E-mail inválido" })
+    .string({ error: (issue) => (issue.input === undefined ? "E-mail é obrigatório" : "E-mail inválido") })
     .trim()
     .toLowerCase()
     .email("E-mail inválido"),
