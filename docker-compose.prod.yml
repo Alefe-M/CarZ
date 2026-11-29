@@ -1,31 +1,13 @@
-# CarZ - produção (VPS existente com túnel Cloudflare)
+# CarZ - produção (VPS existente com túnel Cloudflare e PostgreSQL já em execução)
 # Uso: docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
 #
-# A aplicação (carz-web) entra na rede `general-network`, a mesma do container
-# cloudflared. O banco fica somente na rede interna `carz-internal`.
+# O banco NÃO é criado aqui: usa o PostgreSQL existente no servidor (container `postgres`),
+# que precisa estar na rede `general-network`. A aplicação (carz-web) e a migração
+# (carz-migrate) entram nessa mesma rede.
 
 name: carz
 
 services:
-  postgres:
-    image: postgres:16-alpine
-    container_name: carz-postgres
-    restart: unless-stopped
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER:?defina POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB:?defina POSTGRES_DB}
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-    # Sem `ports`: o banco não é publicado no host nem na rede do túnel.
-    networks:
-      - carz-internal
-
   migrate:
     build:
       context: .
@@ -35,12 +17,9 @@ services:
     container_name: carz-migrate
     restart: "no"
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public
-    depends_on:
-      postgres:
-        condition: service_healthy
+      DATABASE_URL: postgresql://${POSTGRES_USER:?defina POSTGRES_USER}:${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD}@${POSTGRES_HOST:-postgres}:5432/${POSTGRES_DB:?defina POSTGRES_DB}?schema=public
     networks:
-      - carz-internal
+      - general-network
 
   web:
     build:
@@ -52,7 +31,7 @@ services:
     restart: unless-stopped
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST:-postgres}:5432/${POSTGRES_DB}?schema=public
       NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:?defina NEXTAUTH_SECRET}
       NEXTAUTH_URL: "${NEXTAUTH_URL:?defina a URL publica do tunel}"
       FIPE_API_BASE_URL: ${FIPE_API_BASE_URL:-https://parallelum.com.br/fipe/api/v1}
@@ -62,15 +41,8 @@ services:
     # Sem `ports`: o acesso público vem somente pelo túnel Cloudflare.
     networks:
       - general-network
-      - carz-internal
-
-volumes:
-  postgres_data:
-    driver: local
 
 networks:
-  # Rede do túnel da Cloudflare (cloudflared-default). Deve existir no servidor.
+  # Rede compartilhada: túnel Cloudflare (cloudflared-default) e PostgreSQL existente.
   general-network:
     external: true
-  carz-internal:
-    driver: bridge
