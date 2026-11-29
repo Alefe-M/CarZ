@@ -1,9 +1,10 @@
 "use client";
 
 import React from "react";
-import { VehicleItem, useGarage } from "@/context/GarageContext";
+import { useGarage } from "@/context/GarageContext";
 import { VehicleCard } from "@/components/vehicles/VehicleCard";
-import { formatCurrency } from "@/lib/utils";
+import { EmptyState } from "@/components/ui/empty-state";
+import { formatCurrency, cn } from "@/lib/utils";
 import { Wrench, Tag, CheckCircle2 } from "lucide-react";
 
 interface PipelineKanbanProps {
@@ -11,10 +12,46 @@ interface PipelineKanbanProps {
   onOpenSaleModal: (vehicleId: string) => void;
 }
 
-export function PipelineKanban({
-  onOpenExpenseModal,
-  onOpenSaleModal,
-}: PipelineKanbanProps) {
+/** Cor de status do mapeamento fixo (docs/design-system-proposta.md, seção 3.2). */
+const STATUS_DOT = {
+  preparacao: "bg-info",
+  aVenda: "bg-brand",
+  vendido: "bg-success",
+} as const;
+
+function ColumnHeader({
+  etapa,
+  titulo,
+  quantidade,
+  total,
+  dot,
+  icone,
+}: {
+  etapa: string;
+  titulo: string;
+  quantidade: number;
+  total: number;
+  dot: string;
+  icone: React.ReactNode;
+}) {
+  return (
+    <div className="flex items-start gap-3 border-b border-border px-4 py-3">
+      <span className="mt-0.5 text-text-muted">{icone}</span>
+      <div className="min-w-0 flex-1">
+        <p className="flex items-center gap-2 text-sm font-medium text-text">
+          <span className={cn("h-2 w-2 shrink-0 rounded-full", dot)} aria-hidden="true" />
+          <span className="truncate">{titulo}</span>
+          <span className="font-normal tabular-nums text-text-muted">{quantidade}</span>
+        </p>
+        <p className="mt-0.5 text-xs text-text-muted">
+          {etapa} · <span className="tabular-nums">{formatCurrency(total)}</span>
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export function PipelineKanban({ onOpenExpenseModal, onOpenSaleModal }: PipelineKanbanProps) {
   const { vehicles, updateVehicleStatus } = useGarage();
 
   const prepVehicles = vehicles.filter((v) => v.status === "PREPARACAO");
@@ -32,36 +69,23 @@ export function PipelineKanban({
     updateVehicleStatus(vehicleId, "A_VENDA", "Veículo revisado e liberado para venda.");
   };
 
-  return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-      {/* Column 1: PREPARAÇÃO */}
-      <div className="flex flex-col rounded-2xl border border-warning/20 bg-warning/10 p-3.5 backdrop-blur-xs">
-        {/* Column Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-warning/20 mb-3 px-1">
-          <div className="flex items-center space-x-2">
-            <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-warning/20 text-warning">
-              <Wrench className="h-3.5 w-3.5" />
-            </div>
-            <div>
-              <span className="text-xs font-bold text-warning uppercase tracking-wider">
-                1. Preparação
-              </span>
-              <span className="ml-2 rounded-full bg-warning/20 px-2 py-0.5 text-[10px] font-extrabold text-warning">
-                {prepVehicles.length}
-              </span>
-            </div>
-          </div>
-          <div className="text-[11px] font-semibold text-warning/90">
-            {formatCurrency(prepTotal)}
-          </div>
-        </div>
+  const colunaClasse = "flex flex-col rounded-lg border border-border bg-surface";
+  const listaClasse = "flex-1 space-y-3 overflow-y-auto p-3 max-h-[calc(100vh-280px)]";
 
-        {/* Column Cards */}
-        <div className="space-y-3 flex-1 overflow-y-auto max-h-[calc(100vh-280px)] pr-0.5">
+  return (
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      <section className={colunaClasse} aria-label="Preparação">
+        <ColumnHeader
+          etapa="Etapa 1"
+          titulo="Preparação"
+          quantidade={prepVehicles.length}
+          total={prepTotal}
+          dot={STATUS_DOT.preparacao}
+          icone={<Wrench className="h-4 w-4" />}
+        />
+        <div className={listaClasse}>
           {prepVehicles.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-10 text-center text-text-muted text-xs">
-              Nenhum veículo em preparação
-            </div>
+            <EmptyState title="Nenhum veículo em preparação" description="Cadastre uma entrada para começar." />
           ) : (
             prepVehicles.map((vehicle) => (
               <VehicleCard
@@ -73,83 +97,45 @@ export function PipelineKanban({
             ))
           )}
         </div>
-      </div>
+      </section>
 
-      {/* Column 2: À VENDA */}
-      <div className="flex flex-col rounded-2xl border border-success/20 bg-success/10 p-3.5 backdrop-blur-xs">
-        {/* Column Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-success/20 mb-3 px-1">
-          <div className="flex items-center space-x-2">
-            <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-success/20 text-success">
-              <Tag className="h-3.5 w-3.5" />
-            </div>
-            <div>
-              <span className="text-xs font-bold text-success uppercase tracking-wider">
-                2. À Venda
-              </span>
-              <span className="ml-2 rounded-full bg-success/20 px-2 py-0.5 text-[10px] font-extrabold text-success">
-                {forSaleVehicles.length}
-              </span>
-            </div>
-          </div>
-          <div className="text-[11px] font-semibold text-success/90">
-            {formatCurrency(forSaleTotal)}
-          </div>
-        </div>
-
-        {/* Column Cards */}
-        <div className="space-y-3 flex-1 overflow-y-auto max-h-[calc(100vh-280px)] pr-0.5">
+      <section className={colunaClasse} aria-label="À venda">
+        <ColumnHeader
+          etapa="Etapa 2"
+          titulo="À venda"
+          quantidade={forSaleVehicles.length}
+          total={forSaleTotal}
+          dot={STATUS_DOT.aVenda}
+          icone={<Tag className="h-4 w-4" />}
+        />
+        <div className={listaClasse}>
           {forSaleVehicles.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-10 text-center text-text-muted text-xs">
-              Nenhum veículo anunciado à venda
-            </div>
+            <EmptyState title="Nenhum veículo anunciado" description="Libere um veículo da preparação para vender." />
           ) : (
             forSaleVehicles.map((vehicle) => (
-              <VehicleCard
-                key={vehicle.id}
-                vehicle={vehicle}
-                onOpenSaleModal={onOpenSaleModal}
-              />
+              <VehicleCard key={vehicle.id} vehicle={vehicle} onOpenSaleModal={onOpenSaleModal} />
             ))
           )}
         </div>
-      </div>
+      </section>
 
-      {/* Column 3: VENDIDO */}
-      <div className="flex flex-col rounded-2xl border border-info/20 bg-info/10 p-3.5 backdrop-blur-xs">
-        {/* Column Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-info/20 mb-3 px-1">
-          <div className="flex items-center space-x-2">
-            <div className="flex h-6 w-6 items-center justify-center rounded-lg bg-info/20 text-info">
-              <CheckCircle2 className="h-3.5 w-3.5" />
-            </div>
-            <div>
-              <span className="text-xs font-bold text-info uppercase tracking-wider">
-                3. Vendidos
-              </span>
-              <span className="ml-2 rounded-full bg-info/20 px-2 py-0.5 text-[10px] font-extrabold text-info">
-                {soldVehicles.length}
-              </span>
-            </div>
-          </div>
-          <div className="text-[11px] font-semibold text-info/90">
-            {formatCurrency(soldTotal)}
-          </div>
-        </div>
-
-        {/* Column Cards */}
-        <div className="space-y-3 flex-1 overflow-y-auto max-h-[calc(100vh-280px)] pr-0.5">
+      <section className={colunaClasse} aria-label="Vendidos">
+        <ColumnHeader
+          etapa="Etapa 3"
+          titulo="Vendidos"
+          quantidade={soldVehicles.length}
+          total={soldTotal}
+          dot={STATUS_DOT.vendido}
+          icone={<CheckCircle2 className="h-4 w-4" />}
+        />
+        <div className={listaClasse}>
           {soldVehicles.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-10 text-center text-text-muted text-xs">
-              Nenhuma venda registrada ainda
-            </div>
+            <EmptyState title="Nenhuma venda registrada" description="As vendas concluídas aparecem aqui." />
           ) : (
-            soldVehicles.map((vehicle) => (
-              <VehicleCard key={vehicle.id} vehicle={vehicle} />
-            ))
+            soldVehicles.map((vehicle) => <VehicleCard key={vehicle.id} vehicle={vehicle} />)
           )}
         </div>
-      </div>
+      </section>
     </div>
   );
 }

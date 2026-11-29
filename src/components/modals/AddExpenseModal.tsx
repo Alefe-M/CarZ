@@ -86,13 +86,13 @@ export function AddExpenseModal({
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Veículo Selector */}
         <div>
-          <label className="text-xs font-medium text-text-muted block mb-1">
+          <label className="text-sm font-medium text-text-muted block mb-1">
             Veículo Beneficiado
           </label>
           <select
             value={selectedVehicleId}
             onChange={(e) => setSelectedVehicleId(e.target.value)}
-            className="flex h-9 w-full rounded-lg border border-border/80 bg-canvas/80 px-3 py-1 text-xs text-text focus:outline-none focus:ring-1 focus:ring-brand"
+            className="flex h-9 w-full rounded-lg border border-border/80 bg-canvas/80 px-3 py-1 text-sm text-text focus:outline-none focus:ring-1 focus:ring-brand"
             required
           >
             {vehicles
@@ -108,13 +108,13 @@ export function AddExpenseModal({
         {/* Categoria & Descrição */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="text-xs font-medium text-text-muted block mb-1">
+            <label className="text-sm font-medium text-text-muted block mb-1">
               Categoria do Gasto
             </label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value as ExpenseCategory)}
-              className="flex h-9 w-full rounded-lg border border-border/80 bg-canvas/80 px-3 py-1 text-xs text-text focus:outline-none focus:ring-1 focus:ring-brand"
+              className="flex h-9 w-full rounded-lg border border-border/80 bg-canvas/80 px-3 py-1 text-sm text-text focus:outline-none focus:ring-1 focus:ring-brand"
             >
               <option value={ExpenseCategory.MANUTENCAO_MECANICA}>
                 Mecânica Geral
@@ -138,20 +138,20 @@ export function AddExpenseModal({
           </div>
 
           <div>
-            <label className="text-xs font-medium text-text-muted block mb-1">
+            <label className="text-sm font-medium text-text-muted block mb-1">
               Fornecedor / Oficina
             </label>
             <Input
               placeholder="Ex: Auto Peças Central"
               value={supplierName}
               onChange={(e) => setSupplierName(e.target.value)}
-              className="text-xs"
+              className="text-sm"
             />
           </div>
         </div>
 
         <div>
-          <label className="text-xs font-medium text-text-muted block mb-1">
+          <label className="text-sm font-medium text-text-muted block mb-1">
             Descrição do Serviço / Peça
           </label>
           <Input
@@ -159,20 +159,20 @@ export function AddExpenseModal({
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             required
-            className="text-xs"
+            className="text-sm"
           />
         </div>
 
         {/* Breakdown de Custos */}
         <div className="rounded-xl border border-border bg-canvas/50 p-3 space-y-3">
-          <div className="text-xs font-semibold text-text-muted flex items-center space-x-1.5">
+          <div className="text-sm font-semibold text-text-muted flex items-center space-x-1.5">
             <DollarSign className="h-4 w-4 text-brand" />
             <span>Detalhamento dos Valores (R$)</span>
           </div>
 
           <div className="grid grid-cols-3 gap-2">
             <div>
-              <label className="text-[11px] font-medium text-info block mb-1">
+              <label className="text-xs font-medium text-info block mb-1">
                 Valor Peça(s)
               </label>
               <Input
@@ -184,12 +184,12 @@ export function AddExpenseModal({
                 onChange={(e) =>
                   setPartsCost(e.target.value === "" ? "" : parseFloat(e.target.value))
                 }
-                className="text-xs border-info/30 focus-visible:border-info"
+                className="text-sm border-info/30 focus-visible:border-info"
               />
             </div>
 
             <div>
-              <label className="text-[11px] font-medium text-info block mb-1">
+              <label className="text-xs font-medium text-info block mb-1">
                 Mão de Obra
               </label>
               <Input
@@ -201,12 +201,12 @@ export function AddExpenseModal({
                 onChange={(e) =>
                   setLaborCost(e.target.value === "" ? "" : parseFloat(e.target.value))
                 }
-                className="text-xs border-info/30 focus-visible:border-info"
+                className="text-sm border-info/30 focus-visible:border-info"
               />
             </div>
 
             <div>
-              <label className="text-[11px] font-medium text-text-muted block mb-1">
+              <label className="text-xs font-medium text-text-muted block mb-1">
                 Outros / Taxas
               </label>
               <Input
@@ -218,14 +218,14 @@ export function AddExpenseModal({
                 onChange={(e) =>
                   setOtherCost(e.target.value === "" ? "" : parseFloat(e.target.value))
                 }
-                className="text-xs"
+                className="text-sm"
               />
             </div>
           </div>
 
           {/* Real-time Total Highlight */}
           <div className="flex items-center justify-between pt-2 border-t border-border/80">
-            <span className="text-xs text-text-muted">Total Agregado ao Carro:</span>
+            <span className="text-sm text-text-muted">Total Agregado ao Carro:</span>
             <span className="text-sm font-bold text-success">
               {formatCurrency(totalAmount)}
             </span>

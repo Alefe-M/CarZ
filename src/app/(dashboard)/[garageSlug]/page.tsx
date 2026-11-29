@@ -86,11 +86,11 @@ export default function DashboardPage() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-text flex items-center gap-2">
             <span>Visão Geral</span>
-            <span className="text-xs font-normal text-text-muted bg-surface px-2 py-0.5 rounded-md border border-border">
+            <span className="text-sm font-normal text-text-muted bg-surface px-2 py-0.5 rounded-md border border-border">
               {garage.name}
             </span>
           </h1>
-          <p className="text-xs text-text-muted mt-0.5">
+          <p className="text-sm text-text-muted mt-0.5">
             Acompanhamento em tempo real do ciclo de vida dos veículos, despesas e margem comercial.
           </p>
         </div>
@@ -100,7 +100,7 @@ export default function DashboardPage() {
           <Link href={`/${garage.slug}/veiculos/novo`}>
             <Button
               size="sm"
-              className="bg-brand hover:bg-brand text-white font-semibold text-xs shadow-sm gap-1.5"
+              className="bg-brand hover:bg-brand text-white font-semibold text-sm shadow-sm gap-1.5"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Nova Entrada (FIPE)</span>
@@ -111,7 +111,7 @@ export default function DashboardPage() {
             size="sm"
             variant="outline"
             onClick={() => handleOpenExpense()}
-            className="text-xs gap-1.5 border-warning/30 text-warning hover:bg-warning/10"
+            className="text-sm gap-1.5 border-warning/30 text-warning hover:bg-warning/10"
           >
             <Wrench className="h-3.5 w-3.5" />
             <span>Lançar Gasto / Peça</span>
@@ -121,7 +121,7 @@ export default function DashboardPage() {
             size="sm"
             variant="emerald"
             onClick={() => handleOpenSale()}
-            className="text-xs gap-1.5 font-semibold"
+            className="text-sm gap-1.5 font-semibold"
           >
             <BadgeDollarSign className="h-3.5 w-3.5" />
             <span>Concluir Venda</span>
@@ -167,7 +167,7 @@ export default function DashboardPage() {
             <h2 className="text-lg font-bold text-text">
               Pipeline de Veículos (3 Etapas)
             </h2>
-            <p className="text-xs text-text-muted">
+            <p className="text-sm text-text-muted">
               Ciclo operacional: [1. Preparação] ➔ [2. À Venda] ➔ [3. Vendido]
             </p>
           </div>
@@ -176,7 +176,7 @@ export default function DashboardPage() {
           <div className="flex items-center rounded-lg bg-surface p-1 border border-border">
             <button
               onClick={() => setViewMode("kanban")}
-              className={`flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
+              className={`flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-sm font-medium transition-colors ${
                 viewMode === "kanban"
                   ? "bg-surface-raised text-text shadow-xs"
                   : "text-text-muted hover:text-text"
@@ -187,7 +187,7 @@ export default function DashboardPage() {
             </button>
             <button
               onClick={() => setViewMode("table")}
-              className={`flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
+              className={`flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-sm font-medium transition-colors ${
                 viewMode === "table"
                   ? "bg-surface-raised text-text shadow-xs"
                   : "text-text-muted hover:text-text"
@@ -232,7 +232,7 @@ export default function DashboardPage() {
           <CardContent className="space-y-4">
             {/* Visual Bar Split */}
             <div className="space-y-1.5">
-              <div className="flex justify-between text-xs">
+              <div className="flex justify-between text-sm">
                 <span className="text-info font-medium">
                   Peças: {partsPercentage.toFixed(1)}%
                 </span>
@@ -253,15 +253,15 @@ export default function DashboardPage() {
             </div>
 
             {/* Numeric Indicators */}
-            <div className="grid grid-cols-2 gap-3 pt-2 border-t border-border/80 text-xs">
+            <div className="grid grid-cols-2 gap-3 pt-2 border-t border-border/80 text-sm">
               <div>
-                <div className="text-[10px] text-text-muted">Total em Peças</div>
+                <div className="text-xs text-text-muted">Total em Peças</div>
                 <div className="font-bold text-info text-sm">
                   {formatCurrency(allParts)}
                 </div>
               </div>
               <div>
-                <div className="text-[10px] text-text-muted">Total em Mão de Obra</div>
+                <div className="text-xs text-text-muted">Total em Mão de Obra</div>
                 <div className="font-bold text-info text-sm">
                   {formatCurrency(allLabor)}
                 </div>
@@ -279,7 +279,7 @@ export default function DashboardPage() {
               </CardTitle>
               <Link
                 href={`/${garage.slug}/relatorios`}
-                className="text-xs text-brand hover:text-brand font-medium"
+                className="text-sm text-brand hover:text-brand font-medium"
               >
                 Ver Relatório Completo →
               </Link>
@@ -289,7 +289,7 @@ export default function DashboardPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="space-y-2 text-xs">
+            <div className="space-y-2 text-sm">
               <div className="flex justify-between py-1 border-b border-border/60">
                 <span className="text-text-muted">(+) Receita Bruta de Vendas</span>
                 <span className="font-bold text-text">

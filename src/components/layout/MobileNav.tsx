@@ -62,20 +62,20 @@ export function MobileNav({ onOpenExpenseModal, onOpenSaleModal }: MobileNavProp
             className="absolute bottom-20 left-1/2 -translate-x-1/2 w-11/12 max-w-sm rounded-2xl border border-border bg-surface/95 p-3 shadow-2xl space-y-2 animate-in slide-in-from-bottom-5"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="text-[11px] font-semibold text-text-muted px-2 uppercase tracking-wider">
+            <div className="text-xs font-semibold text-text-muted px-2">
               Ações Rápidas
             </div>
             <Link
               href={`${basePath}/veiculos/novo`}
               onClick={() => setFabOpen(false)}
-              className="flex items-center space-x-3 rounded-xl bg-surface-raised/80 p-3 text-xs font-semibold text-text hover:bg-surface-raised"
+              className="flex items-center space-x-3 rounded-xl bg-surface-raised/80 p-3 text-sm font-semibold text-text hover:bg-surface-raised"
             >
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand/20 text-brand">
                 <Car className="h-4 w-4" />
               </div>
               <div>
                 <div>Nova Entrada de Veículo</div>
-                <div className="text-[10px] text-text-muted font-normal">Consulta FIPE e cálculo de deságio</div>
+                <div className="text-xs text-text-muted font-normal">Consulta FIPE e cálculo de deságio</div>
               </div>
             </Link>
 
@@ -85,14 +85,14 @@ export function MobileNav({ onOpenExpenseModal, onOpenSaleModal }: MobileNavProp
                   setFabOpen(false);
                   onOpenExpenseModal();
                 }}
-                className="flex w-full items-center space-x-3 rounded-xl bg-surface-raised/80 p-3 text-left text-xs font-semibold text-text hover:bg-surface-raised"
+                className="flex w-full items-center space-x-3 rounded-xl bg-surface-raised/80 p-3 text-left text-sm font-semibold text-text hover:bg-surface-raised"
               >
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-warning/20 text-warning">
                   <Wrench className="h-4 w-4" />
                 </div>
                 <div>
                   <div>Lançar Peça / Serviço no Carro</div>
-                  <div className="text-[10px] text-text-muted font-normal">Discriminação de Peças x Mão de Obra</div>
+                  <div className="text-xs text-text-muted font-normal">Discriminação de Peças x Mão de Obra</div>
                 </div>
               </button>
             )}
@@ -103,14 +103,14 @@ export function MobileNav({ onOpenExpenseModal, onOpenSaleModal }: MobileNavProp
                   setFabOpen(false);
                   onOpenSaleModal();
                 }}
-                className="flex w-full items-center space-x-3 rounded-xl bg-surface-raised/80 p-3 text-left text-xs font-semibold text-text hover:bg-surface-raised"
+                className="flex w-full items-center space-x-3 rounded-xl bg-surface-raised/80 p-3 text-left text-sm font-semibold text-text hover:bg-surface-raised"
               >
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-success/20 text-success">
                   <BadgeDollarSign className="h-4 w-4" />
                 </div>
                 <div>
                   <div>Concluir Venda (com Trade-in)</div>
-                  <div className="text-[10px] text-text-muted font-normal">Finalizar venda com veículo na troca</div>
+                  <div className="text-xs text-text-muted font-normal">Finalizar venda com veículo na troca</div>
                 </div>
               </button>
             )}
@@ -127,7 +127,7 @@ export function MobileNav({ onOpenExpenseModal, onOpenSaleModal }: MobileNavProp
               key={item.href}
               href={item.href}
               className={cn(
-                "flex flex-col items-center justify-center py-1 text-[10px] font-medium transition-colors",
+                "flex flex-col items-center justify-center py-1 text-xs font-medium transition-colors",
                 item.active ? "text-brand" : "text-text-muted hover:text-text"
               )}
             >
@@ -154,7 +154,7 @@ export function MobileNav({ onOpenExpenseModal, onOpenSaleModal }: MobileNavProp
               key={item.href}
               href={item.href}
               className={cn(
-                "flex flex-col items-center justify-center py-1 text-[10px] font-medium transition-colors",
+                "flex flex-col items-center justify-center py-1 text-xs font-medium transition-colors",
                 item.active ? "text-brand" : "text-text-muted hover:text-text"
               )}
             >

@@ -92,12 +92,12 @@ export default function ReportsPage() {
           <h1 className="text-2xl font-bold tracking-tight text-text">
             Relatórios & Demonstrativo de Resultado (DRE)
           </h1>
-          <p className="text-xs text-text-muted mt-0.5">
+          <p className="text-sm text-text-muted mt-0.5">
             Apuração contábil e gerencial do resultado da garagem: margens, CMV e lucro operacional.
           </p>
         </div>
         <div className="flex flex-col gap-1">
-          <label htmlFor="dre-month" className="text-[11px] font-medium text-text-muted">
+          <label htmlFor="dre-month" className="text-xs font-medium text-text-muted">
             Mês de competência
           </label>
           <input
@@ -123,7 +123,7 @@ export default function ReportsPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card className="border-border bg-surface/60">
           <CardHeader className="pb-2">
-            <span className="text-xs font-medium text-text-muted">
+            <span className="text-sm font-medium text-text-muted">
               Receita Bruta de {formatMonthLabel(month)}
             </span>
             <CardTitle className="text-2xl font-bold text-text">
@@ -134,13 +134,13 @@ export default function ReportsPage() {
 
         <Card className="border-success/30 bg-success/10">
           <CardHeader className="pb-2">
-            <span className="text-xs font-medium text-success">Lucro Bruto</span>
+            <span className="text-sm font-medium text-success">Lucro Bruto</span>
             <CardTitle className="text-2xl font-bold text-success">
               {dreValue(dre?.totalGrossProfit)}
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <span className="text-xs text-success flex items-center font-medium">
+            <span className="text-sm text-success flex items-center font-medium">
               <ArrowUpRight className="h-3.5 w-3.5 mr-0.5" />
               Margem bruta de {ready ? formatPercent(grossMargin) : "—"}
             </span>
@@ -149,13 +149,13 @@ export default function ReportsPage() {
 
         <Card className="border-brand/30 bg-brand/10">
           <CardHeader className="pb-2">
-            <span className="text-xs font-medium text-brand">Resultado Operacional</span>
+            <span className="text-sm font-medium text-brand">Resultado Operacional</span>
             <CardTitle className="text-2xl font-bold text-brand">
               {dreValue(dre?.operatingResult)}
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <span className="text-xs text-brand font-medium">
+            <span className="text-sm text-brand font-medium">
               Margem operacional de {ready ? formatPercent(operatingMargin) : "—"}
             </span>
           </CardContent>
@@ -175,9 +175,9 @@ export default function ReportsPage() {
         </CardHeader>
         <CardContent>
           {loading && !dre ? (
-            <p className="text-xs text-text-muted py-6 text-center">Carregando demonstrativo...</p>
+            <p className="text-sm text-text-muted py-6 text-center">Carregando demonstrativo...</p>
           ) : (
-            <div className="space-y-3 text-xs">
+            <div className="space-y-3 text-sm">
               {/* 1. Receita */}
               <div className="flex justify-between items-center py-2 border-b border-border text-sm">
                 <span className="font-semibold text-text">1. (+) RECEITA OPERACIONAL BRUTA</span>
@@ -192,7 +192,7 @@ export default function ReportsPage() {
                     {ready ? `-${formatCurrency(dre.totalCMV)}` : "—"}
                   </span>
                 </div>
-                <p className="text-[11px] text-text-muted">
+                <p className="text-xs text-text-muted">
                   Inclui valores de aquisição original somados a todas as peças trocadas e mão de obra alocada.
                 </p>
               </div>
@@ -260,21 +260,21 @@ export default function ReportsPage() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
             <div className="rounded-xl bg-canvas p-3 border border-border">
-              <span className="text-text-muted text-[11px] block">Capital em Veículos (Compra)</span>
+              <span className="text-text-muted text-xs block">Capital em Veículos (Compra)</span>
               <span className="text-sm font-bold text-text">
                 {formatCurrency(activeVehicles.reduce((acc, v) => acc + v.acquisitionPrice, 0))}
               </span>
             </div>
             <div className="rounded-xl bg-canvas p-3 border border-border">
-              <span className="text-info text-[11px] block">Peças Aplicadas no Pátio</span>
+              <span className="text-info text-xs block">Peças Aplicadas no Pátio</span>
               <span className="text-sm font-bold text-info">
                 {formatCurrency(totalPartsInYard)}
               </span>
             </div>
             <div className="rounded-xl bg-canvas p-3 border border-border">
-              <span className="text-info text-[11px] block">Mão de Obra / Serviços no Pátio</span>
+              <span className="text-info text-xs block">Mão de Obra / Serviços no Pátio</span>
               <span className="text-sm font-bold text-info">
                 {formatCurrency(totalLaborInYard)}
               </span>

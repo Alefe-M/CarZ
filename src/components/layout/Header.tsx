@@ -27,7 +27,7 @@ export function Header({ onOpenNewVehicle, onOpenExpenseModal, onOpenSaleModal }
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             icon={<Search className="h-4 w-4 text-text-muted" />}
-            className="h-9 bg-surface/80 border-border text-xs focus-visible:ring-brand"
+            className="h-9 bg-surface/80 border-border text-sm focus-visible:ring-brand"
           />
         </div>
       </div>
@@ -37,7 +37,7 @@ export function Header({ onOpenNewVehicle, onOpenExpenseModal, onOpenSaleModal }
         <Link href={`/${garage.slug}/veiculos/novo`}>
           <Button
             size="sm"
-            className="bg-brand hover:bg-brand text-white shadow-sm/40 text-xs font-semibold gap-1.5"
+            className="bg-brand hover:bg-brand text-white shadow-sm/40 text-sm font-semibold gap-1.5"
           >
             <Plus className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Nova Entrada (FIPE)</span>

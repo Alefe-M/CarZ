@@ -65,7 +65,7 @@ export default function VehiclesPage() {
           <h1 className="text-2xl font-bold tracking-tight text-text">
             Estoque de Veículos
           </h1>
-          <p className="text-xs text-text-muted mt-0.5">
+          <p className="text-sm text-text-muted mt-0.5">
             Gerencie veículos pelas 3 etapas de ciclo de vida com dossiê financeiro integrado.
           </p>
         </div>
@@ -73,7 +73,7 @@ export default function VehiclesPage() {
         <Link href={`/${garage.slug}/veiculos/novo`}>
           <Button
             size="sm"
-            className="bg-brand hover:bg-brand text-white font-semibold text-xs shadow-sm gap-1.5"
+            className="bg-brand hover:bg-brand text-white font-semibold text-sm shadow-sm gap-1.5"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Nova Entrada (FIPE)</span>
@@ -87,7 +87,7 @@ export default function VehiclesPage() {
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             onClick={() => setStatusFilter("ALL")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+            className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
               statusFilter === "ALL"
                 ? "bg-surface-raised text-text shadow-xs border border-border"
                 : "text-text-muted hover:text-text"
@@ -97,40 +97,40 @@ export default function VehiclesPage() {
           </button>
           <button
             onClick={() => setStatusFilter("PREPARACAO")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors flex items-center gap-1.5 ${
               statusFilter === "PREPARACAO"
                 ? "bg-warning/20 text-warning border border-warning/40"
                 : "text-text-muted hover:text-text"
             }`}
           >
             <span>🟡 Preparação</span>
-            <span className="bg-warning/20 px-1.5 py-0.2 rounded-full text-[10px]">
+            <span className="bg-warning/20 px-1.5 py-0.2 rounded-full text-xs">
               {prepCount}
             </span>
           </button>
           <button
             onClick={() => setStatusFilter("A_VENDA")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors flex items-center gap-1.5 ${
               statusFilter === "A_VENDA"
                 ? "bg-success/20 text-success border border-success/40"
                 : "text-text-muted hover:text-text"
             }`}
           >
             <span>🟢 À Venda</span>
-            <span className="bg-success/20 px-1.5 py-0.2 rounded-full text-[10px]">
+            <span className="bg-success/20 px-1.5 py-0.2 rounded-full text-xs">
               {forSaleCount}
             </span>
           </button>
           <button
             onClick={() => setStatusFilter("VENDIDO")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 rounded-lg text-sm font-semibold transition-colors flex items-center gap-1.5 ${
               statusFilter === "VENDIDO"
                 ? "bg-info/20 text-info border border-info/40"
                 : "text-text-muted hover:text-text"
             }`}
           >
             <span>🟣 Vendidos</span>
-            <span className="bg-info/20 px-1.5 py-0.2 rounded-full text-[10px]">
+            <span className="bg-info/20 px-1.5 py-0.2 rounded-full text-xs">
               {soldCount}
             </span>
           </button>
@@ -144,7 +144,7 @@ export default function VehiclesPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               icon={<Search className="h-3.5 w-3.5 text-text-muted" />}
-              className="h-8 text-xs bg-canvas/80"
+              className="h-8 text-sm bg-canvas/80"
             />
           </div>
 

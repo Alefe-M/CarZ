@@ -46,7 +46,7 @@ export default function GeneralExpensesPage() {
           <h1 className="text-2xl font-bold tracking-tight text-text">
             Despesas Gerais da Garagem
           </h1>
-          <p className="text-xs text-text-muted mt-0.5">
+          <p className="text-sm text-text-muted mt-0.5">
             Custos fixos operacionais (Aluguel, Anúncios Webmotors, Energia, Softwares) que impactam o DRE.
           </p>
         </div>
@@ -54,7 +54,7 @@ export default function GeneralExpensesPage() {
         <Button
           size="sm"
           onClick={() => setModalOpen(true)}
-          className="bg-brand hover:bg-brand text-white font-semibold text-xs gap-1.5"
+          className="bg-brand hover:bg-brand text-white font-semibold text-sm gap-1.5"
         >
           <Plus className="h-3.5 w-3.5" />
           <span>Nova Despesa Fixa</span>
@@ -65,13 +65,13 @@ export default function GeneralExpensesPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card className="border-border bg-surface/60">
           <CardHeader className="pb-2">
-            <span className="text-xs font-medium text-text-muted">Total Mensal Fixado</span>
+            <span className="text-sm font-medium text-text-muted">Total Mensal Fixado</span>
             <CardTitle className="text-2xl font-bold text-warning">
               {formatCurrency(totalExpenses)}
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <span className="text-xs text-text-muted">
+            <span className="text-sm text-text-muted">
               {generalExpenses.length} custos cadastrados
             </span>
           </CardContent>
@@ -79,13 +79,13 @@ export default function GeneralExpensesPage() {
 
         <Card className="border-border bg-surface/60">
           <CardHeader className="pb-2">
-            <span className="text-xs font-medium text-text-muted">Maior Custo</span>
+            <span className="text-sm font-medium text-text-muted">Maior Custo</span>
             <CardTitle className="text-lg font-bold text-text">
               Aluguel do Pátio
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <span className="text-xs text-text-muted font-semibold">
+            <span className="text-sm text-text-muted font-semibold">
               R$ 4.500,00 / mês
             </span>
           </CardContent>
@@ -93,13 +93,13 @@ export default function GeneralExpensesPage() {
 
         <Card className="border-border bg-surface/60">
           <CardHeader className="pb-2">
-            <span className="text-xs font-medium text-text-muted">Impacto no Pátio</span>
+            <span className="text-sm font-medium text-text-muted">Impacto no Pátio</span>
             <CardTitle className="text-lg font-bold text-success">
               Controlado
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <span className="text-xs text-text-muted">
+            <span className="text-sm text-text-muted">
               Despesas diluídas no DRE mensal
             </span>
           </CardContent>
@@ -114,7 +114,7 @@ export default function GeneralExpensesPage() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="divide-y divide-border border border-border rounded-xl overflow-hidden bg-canvas/40 text-xs">
+          <div className="divide-y divide-border border border-border rounded-xl overflow-hidden bg-canvas/40 text-sm">
             {generalExpenses.map((ge) => (
               <div
                 key={ge.id}
@@ -123,16 +123,16 @@ export default function GeneralExpensesPage() {
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold text-text">{ge.description}</span>
-                    <span className="rounded bg-surface-raised px-2 py-0.5 text-[10px] text-text-muted font-mono">
+                    <span className="rounded bg-surface-raised px-2 py-0.5 text-xs text-text-muted font-mono">
                       {ge.category}
                     </span>
                     {ge.isRecurring && (
-                      <span className="rounded bg-brand/10 text-brand px-2 py-0.5 text-[10px] border border-brand/20">
+                      <span className="rounded bg-brand/10 text-brand px-2 py-0.5 text-xs border border-brand/20">
                         Recorrente Mensal
                       </span>
                     )}
                   </div>
-                  <div className="text-[11px] text-text-muted">
+                  <div className="text-xs text-text-muted">
                     Vencimento: {formatDate(ge.dueDate)}
                   </div>
                 </div>
@@ -141,7 +141,7 @@ export default function GeneralExpensesPage() {
                   <span className="text-sm font-bold text-text block">
                     {formatCurrency(ge.amount)}
                   </span>
-                  <span className="text-[10px] text-success font-medium">
+                  <span className="text-xs text-success font-medium">
                     {ge.isPaid ? "Pago" : "A Pagar"}
                   </span>
                 </div>
@@ -160,13 +160,13 @@ export default function GeneralExpensesPage() {
       >
         <form onSubmit={handleAddExpense} className="space-y-3">
           <div>
-            <label className="text-xs font-medium text-text-muted block mb-1">
+            <label className="text-sm font-medium text-text-muted block mb-1">
               Categoria
             </label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="flex h-9 w-full rounded-lg border border-border bg-canvas/80 px-3 py-1 text-xs text-text focus:outline-none focus:ring-1 focus:ring-brand"
+              className="flex h-9 w-full rounded-lg border border-border bg-canvas/80 px-3 py-1 text-sm text-text focus:outline-none focus:ring-1 focus:ring-brand"
             >
               <option value="ALUGUEL_CONDOMINIO">Aluguel & Condomínio do Pátio</option>
               <option value="MARKETING_ANUNCIOS">Marketing & Anúncios (Webmotors/iCarros)</option>
@@ -178,7 +178,7 @@ export default function GeneralExpensesPage() {
           </div>
 
           <div>
-            <label className="text-xs font-medium text-text-muted block mb-1">
+            <label className="text-sm font-medium text-text-muted block mb-1">
               Descrição
             </label>
             <Input
@@ -186,13 +186,13 @@ export default function GeneralExpensesPage() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               required
-              className="text-xs"
+              className="text-sm"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-medium text-text-muted block mb-1">
+              <label className="text-sm font-medium text-text-muted block mb-1">
                 Valor (R$)
               </label>
               <Input
@@ -204,18 +204,18 @@ export default function GeneralExpensesPage() {
                   setAmount(e.target.value === "" ? "" : parseFloat(e.target.value))
                 }
                 required
-                className="text-xs"
+                className="text-sm"
               />
             </div>
             <div>
-              <label className="text-xs font-medium text-text-muted block mb-1">
+              <label className="text-sm font-medium text-text-muted block mb-1">
                 Data de Vencimento
               </label>
               <Input
                 type="date"
                 value={dueDate}
                 onChange={(e) => setDueDate(e.target.value)}
-                className="text-xs"
+                className="text-sm"
               />
             </div>
           </div>

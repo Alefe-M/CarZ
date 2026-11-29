@@ -54,7 +54,7 @@ export function VehicleCard({
       <div>
         <div className="flex items-center justify-between gap-2 mb-2.5">
           {/* Brazilian Plate Pill */}
-          <div className="inline-flex items-center rounded-md border border-border/80 bg-canvas px-2 py-0.5 text-[11px] font-mono font-bold tracking-wider text-text shadow-xs">
+          <div className="inline-flex items-center rounded-md border border-border/80 bg-canvas px-2 py-0.5 text-xs font-mono font-bold text-text shadow-xs">
             <span className="text-[9px] text-brand mr-1.5 font-sans font-bold">BR</span>
             {formatPlate(vehicle.plate)}
           </div>
@@ -85,7 +85,7 @@ export function VehicleCard({
           <h4 className="text-sm font-semibold text-text line-clamp-1">
             {vehicle.brand} {vehicle.model}
           </h4>
-          <p className="text-xs text-text-muted line-clamp-1">
+          <p className="text-sm text-text-muted line-clamp-1">
             {vehicle.version} • {vehicle.yearModel} • {vehicle.color}
           </p>
         </Link>
@@ -94,15 +94,15 @@ export function VehicleCard({
         <div className="mt-3.5 space-y-2">
           {isPrep && (
             <div className="rounded-lg bg-canvas/70 p-2.5 border border-border/80">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-text-muted text-[11px]">Custo Acumulado:</span>
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-text-muted text-xs">Custo Acumulado:</span>
                 <span className="font-bold text-warning">
                   {formatCurrency(vehicle.totalAccumulatedCost)}
                 </span>
               </div>
 
               {/* Discrimination: Peças vs Mão de Obra */}
-              <div className="mt-2 flex items-center gap-1.5 text-[10px]">
+              <div className="mt-2 flex items-center gap-1.5 text-xs">
                 <span className="rounded bg-info/10 text-info px-1.5 py-0.5 border border-info/20 font-medium">
                   Peças: {formatCurrency(vehicle.totalPartsCost)}
                 </span>
@@ -111,7 +111,7 @@ export function VehicleCard({
                 </span>
               </div>
 
-              <div className="mt-1.5 flex items-center text-[10px] text-text-muted">
+              <div className="mt-1.5 flex items-center text-xs text-text-muted">
                 <Clock className="h-3 w-3 mr-1" />
                 <span>{vehicle.expenses.length} manutenções registradas</span>
               </div>
@@ -120,15 +120,15 @@ export function VehicleCard({
 
           {isForSale && (
             <div className="rounded-lg bg-canvas/70 p-2.5 border border-border/80">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-text-muted text-[11px]">Preço Anunciado:</span>
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-text-muted text-xs">Preço Anunciado:</span>
                 <span className="font-bold text-success text-sm">
                   {formatCurrency(vehicle.targetSalePrice)}
                 </span>
               </div>
 
-              <div className="mt-2 flex items-center justify-between text-[11px]">
-                <span className="text-text-muted text-[10px]">Margem Projetada:</span>
+              <div className="mt-2 flex items-center justify-between text-xs">
+                <span className="text-text-muted text-xs">Margem Projetada:</span>
                 <span className="font-semibold text-text">
                   {formatCurrency(potentialProfit)}
                 </span>
@@ -136,7 +136,7 @@ export function VehicleCard({
 
               {fipeDiff !== 0 && (
                 <div className="mt-1.5">
-                  <span className="inline-block rounded bg-brand/10 text-brand px-1.5 py-0.5 text-[10px] border border-brand/20 font-semibold">
+                  <span className="inline-block rounded bg-brand/10 text-brand px-1.5 py-0.5 text-xs border border-brand/20 font-semibold">
                     {fipeDiff > 0 ? `-${fipeDiff.toFixed(1)}% FIPE` : `+${Math.abs(fipeDiff).toFixed(1)}% FIPE`}
                   </span>
                 </div>
@@ -146,14 +146,14 @@ export function VehicleCard({
 
           {isSold && (
             <div className="rounded-lg bg-canvas/70 p-2.5 border border-border/80">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-text-muted text-[11px]">Custo Total:</span>
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-text-muted text-xs">Custo Total:</span>
                 <span className="font-semibold text-text-muted">
                   {formatCurrency(vehicle.totalAccumulatedCost)}
                 </span>
               </div>
-              <div className="mt-1.5 flex items-center justify-between text-xs border-t border-border/80 pt-1.5">
-                <span className="text-text-muted text-[11px]">Status Comercial:</span>
+              <div className="mt-1.5 flex items-center justify-between text-sm border-t border-border/80 pt-1.5">
+                <span className="text-text-muted text-xs">Status Comercial:</span>
                 <span className="font-bold text-info">
                   Venda Concluída
                 </span>
@@ -167,7 +167,7 @@ export function VehicleCard({
       <div className="mt-4 pt-3 border-t border-border/60 flex items-center justify-between gap-1.5">
         <Link
           href={`/${garage.slug}/veiculos/${vehicle.id}`}
-          className="text-xs font-semibold text-text-muted hover:text-white flex items-center gap-1 group/link transition-colors"
+          className="text-sm font-semibold text-text-muted hover:text-white flex items-center gap-1 group/link transition-colors"
         >
           <span>Dossiê</span>
           <ArrowRight className="h-3 w-3 group-hover/link:translate-x-0.5 transition-transform" />
@@ -179,7 +179,7 @@ export function VehicleCard({
               size="sm"
               variant="outline"
               onClick={() => onOpenExpenseModal(vehicle.id)}
-              className="h-7 text-[11px] px-2 gap-1 border-warning/30 text-warning hover:bg-warning/10"
+              className="h-7 text-xs px-2 gap-1 border-warning/30 text-warning hover:bg-warning/10"
             >
               <Wrench className="h-3 w-3" />
               <span>Gasto</span>
@@ -191,7 +191,7 @@ export function VehicleCard({
               size="sm"
               variant="emerald"
               onClick={() => onAdvanceStatus(vehicle.id)}
-              className="h-7 text-[11px] px-2 gap-1"
+              className="h-7 text-xs px-2 gap-1"
             >
               <span>À Venda</span>
               <ArrowRight className="h-3 w-3" />
@@ -203,7 +203,7 @@ export function VehicleCard({
               size="sm"
               variant="emerald"
               onClick={() => onOpenSaleModal(vehicle.id)}
-              className="h-7 text-[11px] px-2.5 gap-1 shadow-sm font-semibold"
+              className="h-7 text-xs px-2.5 gap-1 shadow-sm font-semibold"
             >
               <BadgeDollarSign className="h-3 w-3" />
               <span>Vender</span>

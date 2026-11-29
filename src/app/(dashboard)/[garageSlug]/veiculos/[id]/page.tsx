@@ -44,11 +44,11 @@ export default function VehicleDossierPage() {
     return (
       <div className="py-20 text-center space-y-3">
         <h2 className="text-lg font-bold text-text-muted">Veículo não encontrado</h2>
-        <p className="text-xs text-text-muted">
+        <p className="text-sm text-text-muted">
           O veículo solicitado não pertence a esta garagem ou foi removido.
         </p>
         <Link href={`/${garage.slug}/veiculos`}>
-          <Button size="sm" variant="outline" className="text-xs">
+          <Button size="sm" variant="outline" className="text-sm">
             <ArrowLeft className="h-3.5 w-3.5 mr-1" />
             Voltar ao Estoque
           </Button>
@@ -83,7 +83,7 @@ export default function VehicleDossierPage() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <Link
           href={`/${garage.slug}/veiculos`}
-          className="inline-flex items-center text-xs text-text-muted hover:text-text transition-colors"
+          className="inline-flex items-center text-sm text-text-muted hover:text-text transition-colors"
         >
           <ArrowLeft className="h-4 w-4 mr-1" />
           <span>Voltar para o Estoque</span>
@@ -97,7 +97,7 @@ export default function VehicleDossierPage() {
                 size="sm"
                 variant="outline"
                 onClick={() => setExpenseModalOpen(true)}
-                className="text-xs gap-1.5 border-warning/30 text-warning hover:bg-warning/10"
+                className="text-sm gap-1.5 border-warning/30 text-warning hover:bg-warning/10"
               >
                 <Wrench className="h-3.5 w-3.5" />
                 <span>+ Lançar Peça / Serviço</span>
@@ -106,7 +106,7 @@ export default function VehicleDossierPage() {
                 size="sm"
                 variant="emerald"
                 onClick={handleAdvanceToForSale}
-                className="text-xs gap-1.5 font-semibold"
+                className="text-sm gap-1.5 font-semibold"
               >
                 <span>Avançar para [À VENDA]</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -120,7 +120,7 @@ export default function VehicleDossierPage() {
                 size="sm"
                 variant="outline"
                 onClick={handleReturnToPrep}
-                className="text-xs gap-1 text-text-muted hover:text-text"
+                className="text-sm gap-1 text-text-muted hover:text-text"
               >
                 <span>Retornar para Preparação</span>
               </Button>
@@ -128,7 +128,7 @@ export default function VehicleDossierPage() {
                 size="sm"
                 variant="outline"
                 onClick={() => setExpenseModalOpen(true)}
-                className="text-xs gap-1.5 border-border"
+                className="text-sm gap-1.5 border-border"
               >
                 <Wrench className="h-3.5 w-3.5" />
                 <span>+ Adicionar Manutenção</span>
@@ -137,7 +137,7 @@ export default function VehicleDossierPage() {
                 size="sm"
                 variant="emerald"
                 onClick={() => setSellModalOpen(true)}
-                className="text-xs gap-1.5 font-semibold shadow-md"
+                className="text-sm gap-1.5 font-semibold shadow-md"
               >
                 <BadgeDollarSign className="h-3.5 w-3.5" />
                 <span>Concluir Venda (Trade-in)</span>
@@ -146,7 +146,7 @@ export default function VehicleDossierPage() {
           )}
 
           {isSold && (
-            <div className="flex items-center space-x-1.5 text-xs text-info bg-info/10 px-3 py-1.5 rounded-lg border border-info/20 font-semibold">
+            <div className="flex items-center space-x-1.5 text-sm text-info bg-info/10 px-3 py-1.5 rounded-lg border border-info/20 font-semibold">
               <CheckCircle2 className="h-4 w-4" />
               <span>Veículo Vendido & Dossiê Congelado</span>
             </div>
@@ -159,8 +159,8 @@ export default function VehicleDossierPage() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-border/80">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="font-mono font-bold text-text text-xs bg-canvas px-2 py-0.5 rounded border border-border">
-                <span className="text-[10px] text-brand mr-1 font-sans">BR</span>
+              <span className="font-mono font-bold text-text text-sm bg-canvas px-2 py-0.5 rounded border border-border">
+                <span className="text-xs text-brand mr-1 font-sans">BR</span>
                 {formatPlate(vehicle.plate)}
               </span>
 
@@ -178,13 +178,13 @@ export default function VehicleDossierPage() {
             <h1 className="text-2xl font-bold text-text">
               {vehicle.brand} {vehicle.model}
             </h1>
-            <p className="text-xs text-text-muted">
+            <p className="text-sm text-text-muted">
               {vehicle.version} • Ano Modelo {vehicle.yearModel} / Fab. {vehicle.yearManufacture}
             </p>
           </div>
 
           {/* Quick Technical Badges */}
-          <div className="flex flex-wrap items-center gap-3 text-xs text-text-muted">
+          <div className="flex flex-wrap items-center gap-3 text-sm text-text-muted">
             <div className="flex items-center space-x-1">
               <Palette className="h-3.5 w-3.5 text-text-muted" />
               <span>Cor: <strong className="text-text">{vehicle.color}</strong></span>
@@ -201,7 +201,7 @@ export default function VehicleDossierPage() {
         </div>
 
         {/* Technical Specs Footer */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 text-[11px] text-text-muted">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 text-xs text-text-muted">
           <div>
             <span>Chassi (VIN):</span>{" "}
             <span className="font-mono text-text">{vehicle.vin || "Não informado"}</span>
@@ -225,14 +225,14 @@ export default function VehicleDossierPage() {
 
       {/* TOP FINANCIAL SUMMARY (4 Metric Badges in a row + BIG BOLD TOTAL) */}
       <div className="rounded-2xl border border-border bg-canvas p-4 md:p-5 shadow-lg">
-        <div className="text-xs font-semibold uppercase tracking-wider text-text-muted mb-3">
+        <div className="text-sm font-semibold text-text-muted mb-3">
           Composição Consolidada de Custos do Veículo
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3 items-center">
           {/* 1. Compra */}
           <div className="rounded-xl bg-surface/80 p-3 border border-border">
-            <span className="text-[11px] text-text-muted block">Preço de Compra</span>
+            <span className="text-xs text-text-muted block">Preço de Compra</span>
             <span className="text-base font-bold text-text">
               {formatCurrency(vehicle.acquisitionPrice)}
             </span>
@@ -240,7 +240,7 @@ export default function VehicleDossierPage() {
 
           {/* 2. Peças */}
           <div className="rounded-xl bg-info/20 p-3 border border-info/30">
-            <span className="text-[11px] text-info font-medium block">
+            <span className="text-xs text-info font-medium block">
               (+) Total Peças
             </span>
             <span className="text-base font-bold text-info">
@@ -250,7 +250,7 @@ export default function VehicleDossierPage() {
 
           {/* 3. Mão de Obra */}
           <div className="rounded-xl bg-info/20 p-3 border border-info/30">
-            <span className="text-[11px] text-info font-medium block">
+            <span className="text-xs text-info font-medium block">
               (+) Total Mão de Obra
             </span>
             <span className="text-base font-bold text-info">
@@ -260,7 +260,7 @@ export default function VehicleDossierPage() {
 
           {/* 4. Taxas / Outros */}
           <div className="rounded-xl bg-surface/80 p-3 border border-border">
-            <span className="text-[11px] text-text-muted block">
+            <span className="text-xs text-text-muted block">
               (+) Taxas / Outros
             </span>
             <span className="text-base font-bold text-text-muted">
@@ -270,7 +270,7 @@ export default function VehicleDossierPage() {
 
           {/* 5. CUSTO TOTAL ACUMULADO (Bold Highlight) */}
           <div className="col-span-2 md:col-span-1 rounded-xl bg-warning/10 p-3 border border-warning/40 shadow-sm">
-            <span className="text-[11px] font-bold text-warning block uppercase">
+            <span className="text-xs font-bold text-warning block">
               (=) Custo Total Acumulado
             </span>
             <span className="text-lg font-extrabold text-warning">
@@ -297,7 +297,7 @@ export default function VehicleDossierPage() {
             <Button
               size="sm"
               onClick={() => setExpenseModalOpen(true)}
-              className="bg-brand hover:bg-brand text-white text-xs gap-1 font-semibold"
+              className="bg-brand hover:bg-brand text-white text-sm gap-1 font-semibold"
             >
               <Wrench className="h-3.5 w-3.5" />
               <span>Lançar Manutenção</span>
@@ -307,7 +307,7 @@ export default function VehicleDossierPage() {
         <CardContent>
           <div className="space-y-3">
             {vehicle.expenses.length === 0 ? (
-              <div className="py-8 text-center text-text-muted text-xs">
+              <div className="py-8 text-center text-text-muted text-sm">
                 Nenhum gasto ou manutenção registrado para este veículo ainda.
               </div>
             ) : (
@@ -319,14 +319,14 @@ export default function VehicleDossierPage() {
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-semibold text-text">
+                        <span className="text-sm font-semibold text-text">
                           {exp.description}
                         </span>
-                        <span className="rounded bg-surface-raised px-2 py-0.5 text-[10px] text-text-muted font-mono">
+                        <span className="rounded bg-surface-raised px-2 py-0.5 text-xs text-text-muted font-mono">
                           {exp.category}
                         </span>
                       </div>
-                      <div className="text-[11px] text-text-muted flex items-center gap-2">
+                      <div className="text-xs text-text-muted flex items-center gap-2">
                         <span>{formatDate(exp.expenseDate)}</span>
                         {exp.supplierName && (
                           <>
@@ -338,10 +338,10 @@ export default function VehicleDossierPage() {
                     </div>
 
                     {/* Breakdown per Item: Peças x Mão de Obra x Total */}
-                    <div className="flex items-center space-x-3 text-xs shrink-0">
+                    <div className="flex items-center space-x-3 text-sm shrink-0">
                       {Number(exp.partsCost) > 0 && (
                         <div className="text-right">
-                          <span className="text-[10px] text-text-muted block">Peças</span>
+                          <span className="text-xs text-text-muted block">Peças</span>
                           <span className="font-semibold text-info">
                             {formatCurrency(exp.partsCost)}
                           </span>
@@ -350,7 +350,7 @@ export default function VehicleDossierPage() {
 
                       {Number(exp.laborCost) > 0 && (
                         <div className="text-right">
-                          <span className="text-[10px] text-text-muted block">Mão de Obra</span>
+                          <span className="text-xs text-text-muted block">Mão de Obra</span>
                           <span className="font-semibold text-info">
                             {formatCurrency(exp.laborCost)}
                           </span>
@@ -358,7 +358,7 @@ export default function VehicleDossierPage() {
                       )}
 
                       <div className="text-right pl-3 border-l border-border">
-                        <span className="text-[10px] text-text-muted block">Total Item</span>
+                        <span className="text-xs text-text-muted block">Total Item</span>
                         <span className="font-bold text-text text-sm">
                           {formatCurrency(exp.amount)}
                         </span>

@@ -32,7 +32,7 @@ export function Tabs({ tabs, activeTab, onChange, className }: TabsProps) {
             key={tab.id}
             onClick={() => onChange(tab.id)}
             className={cn(
-              "flex items-center space-x-2 rounded-lg px-3.5 py-1.5 text-xs font-medium transition-all duration-150",
+              "flex items-center space-x-2 rounded-lg px-3.5 py-1.5 text-sm font-medium transition-all duration-150",
               isActive
                 ? "bg-surface-raised text-text shadow-sm"
                 : "text-text-muted hover:text-text hover:bg-surface-raised/40"
@@ -43,7 +43,7 @@ export function Tabs({ tabs, activeTab, onChange, className }: TabsProps) {
             {tab.badge !== undefined && (
               <span
                 className={cn(
-                  "ml-1.5 rounded-full px-2 py-0.5 text-[10px] font-bold",
+                  "ml-1.5 rounded-full px-2 py-0.5 text-xs font-bold",
                   isActive
                     ? "bg-surface-raised text-text"
                     : "bg-surface-raised text-text-muted"

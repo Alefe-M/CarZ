@@ -96,7 +96,7 @@ export function Sidebar({ className }: { className?: string }) {
 
       {/* Navigation Links */}
       <div className="flex-1 overflow-y-auto px-3 py-4 space-y-1.5">
-        <div className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-text-muted">
+        <div className="px-3 pb-1 text-xs font-semibold text-text-muted">
           Menu Principal
         </div>
         {navItems.map((item) => {
@@ -106,7 +106,7 @@ export function Sidebar({ className }: { className?: string }) {
               key={item.href}
               href={item.href}
               className={cn(
-                "flex flex-col rounded-xl px-3 py-2 text-xs font-medium transition-all group",
+                "flex flex-col rounded-xl px-3 py-2 text-sm font-medium transition-all group",
                 item.active
                   ? "bg-surface-raised/90 text-text shadow-sm border border-border/60"
                   : "text-text-muted hover:bg-surface hover:text-text border border-transparent"
@@ -131,7 +131,7 @@ export function Sidebar({ className }: { className?: string }) {
                     <span
                       key={stg.label}
                       className={cn(
-                        "rounded px-1.5 py-0.5 text-[10px] font-semibold border",
+                        "rounded px-1.5 py-0.5 text-xs font-semibold border",
                         stg.color
                       )}
                     >
@@ -149,14 +149,14 @@ export function Sidebar({ className }: { className?: string }) {
       <div className="p-3 border-t border-border/80 bg-canvas/60">
         <div className="flex items-center justify-between rounded-xl bg-surface/60 p-2.5 border border-border/60">
           <div className="flex items-center space-x-2.5 overflow-hidden">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-success/10 text-success border border-success/20 font-semibold text-xs">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-success/10 text-success border border-success/20 font-semibold text-sm">
               AG
             </div>
             <div className="truncate">
-              <div className="text-xs font-semibold text-text truncate">
+              <div className="text-sm font-semibold text-text truncate">
                 Álefe Gestor
               </div>
-              <div className="text-[10px] text-text-muted flex items-center space-x-1">
+              <div className="text-xs text-text-muted flex items-center space-x-1">
                 <ShieldCheck className="h-3 w-3 text-success" />
                 <span>Proprietário</span>
               </div>

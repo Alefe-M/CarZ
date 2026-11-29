@@ -31,7 +31,7 @@ export default function SalesPage() {
           <h1 className="text-2xl font-bold tracking-tight text-text">
             Vendas Realizadas & Trade-in
           </h1>
-          <p className="text-xs text-text-muted mt-0.5">
+          <p className="text-sm text-text-muted mt-0.5">
             Histórico comercial das negociações fechadas, apuração de lucro líquido e veículos recebidos na troca.
           </p>
         </div>
@@ -39,7 +39,7 @@ export default function SalesPage() {
         <Button
           size="sm"
           onClick={() => setModalOpen(true)}
-          className="bg-success hover:bg-success text-white font-semibold text-xs gap-1.5 shadow-sm"
+          className="bg-success hover:bg-success text-white font-semibold text-sm gap-1.5 shadow-sm"
         >
           <BadgeDollarSign className="h-3.5 w-3.5" />
           <span>Registrar Venda (Trade-in)</span>
@@ -50,25 +50,25 @@ export default function SalesPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card className="border-border bg-surface/60">
           <CardHeader className="pb-2">
-            <span className="text-xs font-medium text-text-muted">Receita Total de Vendas</span>
+            <span className="text-sm font-medium text-text-muted">Receita Total de Vendas</span>
             <CardTitle className="text-2xl font-bold text-text">
               {formatCurrency(totalRevenue)}
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <span className="text-xs text-text-muted">{sales.length} vendas registradas</span>
+            <span className="text-sm text-text-muted">{sales.length} vendas registradas</span>
           </CardContent>
         </Card>
 
         <Card className="border-success/30 bg-success/10">
           <CardHeader className="pb-2">
-            <span className="text-xs font-medium text-success">Lucro Líquido Realizado</span>
+            <span className="text-sm font-medium text-success">Lucro Líquido Realizado</span>
             <CardTitle className="text-2xl font-bold text-success">
               {formatCurrency(totalProfit)}
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <span className="text-xs text-success/80">
+            <span className="text-sm text-success/80">
               Margem líquida de{" "}
               {totalRevenue > 0 ? ((totalProfit / totalRevenue) * 100).toFixed(1) : 0}%
             </span>
@@ -77,13 +77,13 @@ export default function SalesPage() {
 
         <Card className="border-brand/30 bg-brand/10">
           <CardHeader className="pb-2">
-            <span className="text-xs font-medium text-brand">Vendas com Trade-in (Troca)</span>
+            <span className="text-sm font-medium text-brand">Vendas com Trade-in (Troca)</span>
             <CardTitle className="text-2xl font-bold text-brand">
               {tradeInSalesCount}
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <span className="text-xs text-brand/80">
+            <span className="text-sm text-brand/80">
               Carros cadastrados automaticamente em [Preparação]
             </span>
           </CardContent>
@@ -98,7 +98,7 @@ export default function SalesPage() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="divide-y divide-border border border-border rounded-xl overflow-hidden bg-canvas/40 text-xs">
+          <div className="divide-y divide-border border border-border rounded-xl overflow-hidden bg-canvas/40 text-sm">
             {sales.length === 0 ? (
               <div className="py-8 text-center text-text-muted">
                 Nenhuma venda registrada ainda.
@@ -118,13 +118,13 @@ export default function SalesPage() {
                         {sale.vehicleName}
                       </span>
                       {sale.hasTradeIn && (
-                        <span className="rounded bg-brand/10 text-brand px-2 py-0.5 text-[10px] border border-brand/20 font-medium flex items-center gap-1">
+                        <span className="rounded bg-brand/10 text-brand px-2 py-0.5 text-xs border border-brand/20 font-medium flex items-center gap-1">
                           <ArrowLeftRight className="h-3 w-3" />
                           Trade-in ({sale.tradeInVehiclePlate})
                         </span>
                       )}
                     </div>
-                    <div className="text-[11px] text-text-muted flex items-center gap-3">
+                    <div className="text-xs text-text-muted flex items-center gap-3">
                       <span className="flex items-center gap-1">
                         <User className="h-3 w-3 text-text-muted" />
                         Comprador: <strong>{sale.customerName}</strong>
@@ -139,19 +139,19 @@ export default function SalesPage() {
                   {/* Financial Results per Sale */}
                   <div className="flex items-center space-x-4 shrink-0 text-right">
                     <div>
-                      <span className="text-[10px] text-text-muted block">Custo Acumulado</span>
+                      <span className="text-xs text-text-muted block">Custo Acumulado</span>
                       <span className="text-text-muted font-medium">
                         {formatCurrency(sale.totalAccumulatedCost)}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-text-muted block">Valor Venda</span>
+                      <span className="text-xs text-text-muted block">Valor Venda</span>
                       <span className="text-text font-bold">
                         {formatCurrency(sale.finalSalePrice)}
                       </span>
                     </div>
                     <div className="pl-3 border-l border-border">
-                      <span className="text-[10px] text-success block font-medium">
+                      <span className="text-xs text-success block font-medium">
                         Lucro Líquido
                       </span>
                       <span className="text-sm font-extrabold text-success">

@@ -7,7 +7,7 @@ import { slugify } from "@/lib/garage-slugs";
 
 const campo =
   "mt-1 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-muted focus:border-brand focus:outline-none";
-const rotulo = "block text-xs font-medium uppercase tracking-wide text-text-muted";
+const rotulo = "block text-sm font-medium text-text-muted";
 
 export default function NovaGaragemPage() {
   const router = useRouter();
@@ -106,7 +106,7 @@ export default function NovaGaragemPage() {
               pattern="[a-z0-9-]+"
               title="Use apenas letras minúsculas, números e hífens"
             />
-            <p className="mt-1 text-xs text-text-muted">
+            <p className="mt-1 text-sm text-text-muted">
               Será usado na URL: /{slug || "sua-garagem"}
             </p>
           </div>
