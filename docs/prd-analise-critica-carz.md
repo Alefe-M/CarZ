@@ -326,6 +326,25 @@ Pendências que os agentes registraram:
 - V3 reforça o E2.4 como P0.
 - V4 reforça o E1.1 como P0 e sobe a severidade de C1 para crítica confirmada.
 
+### 9.5 Status das etapas do PRD (ordem acordada)
+
+| Item | Status | Commit | Observação |
+| :--- | :--- | :--- | :--- |
+| E1.9 Dependências | Feito | `8b9826b` | Next 14.2.35 → 16.4.6; zod 3 → 4; `source-map-js` ≥ 1.2.2 via override. `npm audit --omit=dev` sem vulnerabilidades. |
+| E1.6 Configuração segura | Feito | `8b9826b` | `NEXTAUTH_SECRET` validado no boot (tamanho e valor de exemplo, em `src/instrumentation.ts`). Seed recusa produção sem `ALLOW_DESTRUCTIVE_SEED=yes`. |
+| E1.2 Membros e convites | Feito | `ce524a8` | Convite com token de uso único (7 dias), papéis com regras de quem pode atribuir, proteção do último OWNER, auditoria. Validado no banco local. |
+| E3.1 Trilha de auditoria | Feito | `a412a1f` | Tabela `audit_logs` imutável (trigger no banco). Registra criação de garagem, veículo, venda, despesas, clientes, troca de status, convites e papéis. |
+| Garagens por administrador | Feito | `a412a1f` | Cadastro de N garagens; o criador é OWNER. Tela `/nova-garagem`, atalho no seletor e raiz sem dead-end. |
+| E6.1 CI | Feito (não executado no GitHub) | `f671be3` | `.github/workflows/ci.yml`. Validado por leitura; roda no primeiro push. |
+| E6.3 Integração com PostgreSQL | Feito parcial | `f671be3` | Isolamento entre garagens e auditoria imutável (6 casos). Falta: matriz de papéis por endpoint e concorrência de venda. |
+
+Pendências desta etapa:
+- **E1.3** sessão revogável (logout invalida o token) e **E1.4** limite de tentativas no login: não feitos.
+- **E1.5** erros sanitizados: feito só em vendas, veículos e garagens.
+- **E1.8** cache compartilhado da FIPE: não feito.
+- **E7 LGPD**: não feito; depende de decisão jurídica.
+- **Membros**: o teste HTTP ponta a ponta de convite foi feito localmente; o pacote de testes automatizados ainda cobre só as regras puras.
+
 ---
 
 ## 10. Limitações desta análise
