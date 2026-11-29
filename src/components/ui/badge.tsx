@@ -1,6 +1,10 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
+/**
+ * Rótulos de status com cor semântica. Os nomes das variantes de status
+ * (preparacao, a_venda, vendido) seguem o mapeamento da seção 3.2 da proposta.
+ */
 export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?:
     | "default"
@@ -14,36 +18,23 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
     | "fipe";
 }
 
-export function Badge({
-  className,
-  variant = "default",
-  ...props
-}: BadgeProps) {
-  const variantStyles = {
-    default:
-      "border-transparent bg-zinc-800 text-zinc-100 hover:bg-zinc-700",
-    secondary:
-      "border-transparent bg-zinc-800/80 text-zinc-300",
-    outline:
-      "border-zinc-700 text-zinc-300 bg-transparent",
-    preparacao:
-      "border-amber-500/30 bg-amber-500/10 text-amber-400 font-medium",
-    a_venda:
-      "border-emerald-500/30 bg-emerald-500/10 text-emerald-400 font-medium",
-    vendido:
-      "border-purple-500/30 bg-purple-500/10 text-purple-400 font-medium",
-    parts:
-      "border-cyan-500/30 bg-cyan-500/10 text-cyan-400 font-medium",
-    labor:
-      "border-violet-500/30 bg-violet-500/10 text-violet-400 font-medium",
-    fipe:
-      "border-blue-500/30 bg-blue-500/10 text-blue-400 font-medium",
-  };
+const variantStyles: Record<NonNullable<BadgeProps["variant"]>, string> = {
+  default: "border-transparent bg-surface-raised text-text",
+  secondary: "border-transparent bg-surface-raised text-text-muted",
+  outline: "border-border text-text-muted bg-transparent",
+  preparacao: "border-info/30 bg-info/10 text-info",
+  a_venda: "border-brand/30 bg-brand/10 text-brand",
+  vendido: "border-success/30 bg-success/10 text-success",
+  parts: "border-border bg-surface-raised text-text-muted",
+  labor: "border-border bg-surface-raised text-text-muted",
+  fipe: "border-brand/30 bg-brand/10 text-brand",
+};
 
+export function Badge({ className, variant = "default", ...props }: BadgeProps) {
   return (
     <div
       className={cn(
-        "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+        "inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium",
         variantStyles[variant],
         className
       )}
