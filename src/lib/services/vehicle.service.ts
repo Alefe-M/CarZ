@@ -154,11 +154,13 @@ export class VehicleService {
    * 3. Cadastra nova entrada de veículo (inicia na etapa PREPARACAO)
    */
   static async createVehicle(garageId: string, input: CreateVehicleInput, userId: string) {
+    // Chassi é opcional: só entra na verificação de duplicidade quando informado.
+    // Um filtro { vin: undefined } no OR casaria com qualquer veículo da garagem.
+    const condicoes: Prisma.VehicleWhereInput[] = [{ plate: input.plate }];
+    if (input.vin) condicoes.push({ vin: input.vin });
+
     const existing = await prisma.vehicle.findFirst({
-      where: {
-        garageId,
-        OR: [{ plate: input.plate }, { vin: input.vin }],
-      },
+      where: { garageId, OR: condicoes },
     });
 
     if (existing) {

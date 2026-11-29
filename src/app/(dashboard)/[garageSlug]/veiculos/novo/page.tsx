@@ -126,6 +126,7 @@ export default function NewVehiclePage() {
   const [targetSalePrice, setTargetSalePrice] = useState<number | "">("");
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [erro, setErro] = useState<string | null>(null);
 
   useEffect(() => { fetch("/api/v1/fipe/marcas").then(r => r.ok ? r.json() : []).then(setBrands).catch(() => setBrands([])); }, []);
   useEffect(() => { if (!selectedBrandCode) return; fetch(`/api/v1/fipe/marcas/${selectedBrandCode}/modelos`).then(r => r.ok ? r.json() : { modelos: [] }).then(data => { setModels(data.modelos || []); setSelectedModelCode(""); setYears([]); setSelectedYearCode(""); }).catch(() => setModels([])); }, [selectedBrandCode]);
@@ -174,8 +175,12 @@ export default function NewVehiclePage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!plate || purchaseNum <= 0) return;
+    if (!plate || purchaseNum <= 0) {
+      setErro("Informe a placa e um preço de aquisição maior que zero.");
+      return;
+    }
 
+    setErro(null);
     setSubmitting(true);
     try {
       const created = await addVehicle({
@@ -201,6 +206,8 @@ export default function NewVehiclePage() {
 
       // Redirect directly to the newly created vehicle's dossier
       router.push(`/${garage.slug}/veiculos/${created.id}`);
+    } catch (err) {
+      setErro(err instanceof Error ? err.message : "Não foi possível cadastrar o veículo. Tente novamente.");
     } finally {
       setSubmitting(false);
     }
@@ -375,7 +382,7 @@ export default function NewVehiclePage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-xs font-medium text-text-muted block mb-1">
-                  Número do Chassi (VIN)
+                  Número do chassi (VIN) · opcional
                 </label>
                 <Input
                   placeholder="Ex: 9BWZZZ377VT..."
@@ -387,7 +394,7 @@ export default function NewVehiclePage() {
 
               <div>
                 <label className="text-xs font-medium text-text-muted block mb-1">
-                  Código Renavam
+                  Código Renavam · opcional
                 </label>
                 <Input
                   placeholder="Ex: 12345678901"
@@ -531,7 +538,15 @@ export default function NewVehiclePage() {
         </Card>
 
         {/* Submit Actions */}
-        <div className="flex items-center justify-end space-x-3 pt-2">
+        {erro && (
+          <div role="alert" className="rounded-lg border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger">
+            {erro}
+          </div>
+        )}
+        <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
+          {!plate || purchaseNum <= 0 ? (
+            <p className="mr-auto text-sm text-text-muted">Preencha a placa e o preço de aquisição para continuar.</p>
+          ) : null}
           <Link href={`/${garage.slug}/veiculos`}>
             <Button type="button" variant="outline" size="sm">
               Cancelar

@@ -49,11 +49,20 @@ export async function POST(
   try {
     const { userId } = await authorizeGarageRequest(request, (await params).garageId, GarageRole.GERENTE);
     const body = await request.json();
-    const validatedData = CreateVehicleSchema.parse(body);
+    const parsed = CreateVehicleSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        {
+          error: parsed.error.issues[0]?.message ?? "Dados do veículo inválidos.",
+          details: parsed.error.issues.map((i) => ({ campo: i.path.join("."), mensagem: i.message })),
+        },
+        { status: 400 }
+      );
+    }
 
     const vehicle = await VehicleService.createVehicle(
       (await params).garageId,
-      validatedData,
+      parsed.data,
       userId
     );
 
@@ -61,9 +70,8 @@ export async function POST(
   } catch (error: any) {
     const status =
       error instanceof VehicleConflictError ? 409 : errorStatus(error);
-    return NextResponse.json(
-      { error: error.message || "Erro ao cadastrar veículo", details: error.errors },
-      { status }
-    );
+    if (status === 500) console.error("Erro ao cadastrar veículo:", error);
+    const mensagem = status === 500 ? "Erro interno ao cadastrar o veículo." : error.message || "Não foi possível cadastrar o veículo.";
+    return NextResponse.json({ error: mensagem }, { status });
   }
 }

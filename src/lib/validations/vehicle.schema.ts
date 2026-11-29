@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+// Campo opcional: vazio ou ausente vira undefined; quando preenchido, valida o formato.
+const opcional = <T extends z.ZodType>(schema: T) =>
+  z.preprocess((valor) => (valor === "" || valor === null || valor === undefined ? undefined : valor), schema.optional());
+
 export const VehicleStatusEnum = z.enum(["PREPARACAO", "A_VENDA", "VENDIDO"]);
 export const VehicleAcquisitionTypeEnum = z.enum([
   "COMPRA_DIRETA_PF",
@@ -31,17 +35,12 @@ export const CreateVehicleSchema = z.object({
     .toUpperCase()
     .min(7, "A placa deve ter pelo menos 7 caracteres")
     .max(7, "A placa deve ter no máximo 7 caracteres"),
-  vin: z
-    .string()
-    .trim()
-    .toUpperCase()
-    .min(17, "O chassi deve ter 17 caracteres")
-    .max(17, "O chassi deve ter 17 caracteres"),
-  renavam: z
-    .string()
-    .trim()
-    .min(9, "Renavam deve ter entre 9 e 11 dígitos")
-    .max(11, "Renavam deve ter entre 9 e 11 dígitos"),
+  vin: opcional(
+    z.string().trim().toUpperCase().length(17, "O chassi deve ter 17 caracteres")
+  ),
+  renavam: opcional(
+    z.string().trim().regex(/^\d{9,11}$/, "Renavam deve ter entre 9 e 11 dígitos")
+  ),
   brand: z.string().trim().min(2, "Marca é obrigatória"),
   model: z.string().trim().min(1, "Modelo é obrigatório"),
   version: z.string().trim().optional(),
